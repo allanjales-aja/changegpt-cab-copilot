@@ -1,5 +1,9 @@
 import streamlit as st
 
+from services.risk_service import (
+    analyze_change
+)
+
 st.set_page_config(
     page_title="ChangeGPT CAB Copilot",
     page_icon="⚡",
@@ -23,17 +27,15 @@ rollback = st.selectbox(
 
 if st.button("Analyze Change"):
 
+    with st.spinner("Analyzing change..."):
+
+        result = analyze_change(
+            title,
+            description,
+            system,
+            rollback
+        )
+
     st.success("Analysis Completed")
-
-    st.markdown("""
-    ### Risk Assessment
-
-    **Risk Level:** Medium
-
-    **Recommendation:**
-    Submit for CAB review.
-
-    **Technical Opinion:**
-    Adequate planning observed.
-    Validate rollback procedures before approval.
-    """)
+    
+    st.markdown(result)
