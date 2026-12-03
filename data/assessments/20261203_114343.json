@@ -1,0 +1,10 @@
+{
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c in production.",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "gemini",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n9\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThis RFC proposes a major database upgrade in a Production environment on a core revenue and customer-facing system (Customer Portal) with a significant downtime window (30-90 minutes). The single greatest driver of risk is the explicit confirmation that \"Rollback Available: No\". In ITIL 4 Change Enablement, executing a high-impact, non-reversible change without a validated back-out plan violates fundamental risk management principles. A failure or unforeseen incompatibility during the upgrade would lead to prolonged, unscheduled downtime, direct revenue loss, severe reputational damage, and potential SLA breaches.\n\nRecommendations:\n1. Reject the current RFC in its present state until a robust, tested rollback/back-out plan is established and documented.\n2. Require a full backup and a verified point-in-time recovery (PITR) or flashback strategy prior to execution.\n3. Mandate rigorous pre-implementation testing in a staging environment that mirrors production, including application regression testing against Oracle 21c.\n4. Define clear, time-bound go/no-go decision gates during the maintenance window to prevent cascading failures.\n5. Ensure a hypercare support structure is on standby post-implementation.\n\nCAB Opinion:\nThe Change Advisory Board (CAB) must unanimously recommend the rejection of this RFC. While upgrading infrastructure is necessary for technical currency, performing a non-reversible database upgrade in production without a rollback strategy represents an unacceptable level of operational and business risk. The CAB will not approve this change until the risk is mitigated through a reliable back-out procedure and successful dry runs in non-production environments."
+}

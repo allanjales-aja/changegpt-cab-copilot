@@ -3,6 +3,9 @@ import streamlit as st
 from services.risk_service import (
     analyze_change
 )
+from services.history_service import (
+    save_assessment
+)
 
 st.set_page_config(
     page_title="ChangeGPT CAB Copilot",
@@ -75,3 +78,20 @@ if st.button("Analyze Change"):
     st.success("Analysis Completed")
     
     st.markdown(result)
+    
+    record = {
+    "title": title,
+    "description": description,
+    "system": system,
+    "environment": environment,
+    "downtime": downtime,
+    "rollback": rollback,
+    "provider": "gemini",
+    "assessment": result
+    }
+
+    save_assessment(record)
+    
+    st.info(
+    "Assessment saved successfully."
+    )
