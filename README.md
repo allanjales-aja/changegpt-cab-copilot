@@ -8,19 +8,22 @@ ChangeGPT CAB Copilot helps Change Managers, CAB members, and IT Governance team
 
 The solution leverages Google Gemini to analyze RFCs and produce consistent, governance-oriented assessments aligned with ITIL 4 Change Enablement practices.
 
+## Product Vision
+
+ChangeGPT aims to evolve from an ITIL-focused Change Enablement copilot into a Governance Decision Intelligence platform.
+
+The long-term objective is to provide AI-assisted assessment, governance and decision-support capabilities for organizations that rely on structured information, risk analysis, approvals, controls and operational decision-making.
+
+While the current implementation focuses on ITIL 4 Change Enablement and RFC assessments, the underlying architecture is being designed to support multiple governance and decision-making domains across different industries.
+
 ## Current Version
 
-### v0.0.2
+### v0.0.3 - Structured Risk Assessment
 
-✅ RFC Assessment
-
-✅ Risk Classification
-
-✅ Risk Justification
-
-✅ CAB Recommendation
-
-✅ Google Gemini Integration
+✅ Structured Risk Score
+✅ Environment Classification
+✅ Downtime Assessment
+✅ Enhanced CAB Recommendations
 
 ## Architecture
 
@@ -62,37 +65,160 @@ Architecture diagram available at:
 - Risk justification generation
 - CAB recommendation engine
 
-## Roadmap
-
-### v0.0.3
+### v0.0.3 - Structured Risk Assessment
 
 - Structured Risk Score
 - Environment Classification
 - Downtime Assessment
 - Enhanced CAB Recommendations
 
-### v0.0.4
+## Roadmap
+
+### v0.0.4 - Assessment Intelligence
 
 - RFC History
 - Historical Analysis
+- Assessment Benchmark Framework
+- Multi-Provider Consistency Evaluation (Gemini, OpenAI, Claude)
+- Historical Risk Assessment Dataset
+- Assessment Quality Metrics
 
-### v0.1.0
+### v0.1.0 - Knowledge Layer
 
 - RAG Implementation
 - ITIL Knowledge Base
 - Policy-Aware Assessments
+- Standardized Assessment Framework
+- Deterministic Assessment Methodology
+- Structured Risk Scoring Model
+- Provider-Agnostic Prompt Framework
+- Assessment Benchmark Integration
+- Unified Assessment Output Format
+- Multi-Provider Assessment Validation (Gemini, OpenAI, Claude)
 
-### v0.2.0
+### v0.2.0 - Assessment Engine Architecture
 
 - CAB Copilot
 - Executive Summaries
 - Change Portfolio Analysis
+- Provider-Agnostic Architecture
+- Multi-LLM Support (Gemini, OpenAI, Claude)
+- Configurable Model Selection
+- LLM Fallback Strategies
+- Unified Assessment Framework
+- Assessment Engine Abstraction Layer
 
-### v0.3.0
+### v0.3.0 - Agentic Governance
 
 - LangGraph Integration
 - Agentic Workflows
-- Multi-Agent Architecture
+- Risk Assessment Agent
+- CAB Analysis Agent
+- Compliance Review Agent
+- Executive Summary Agent
+- Agent Orchestration Framework
+- Governance Decision Service Foundation
+
+### v0.4.0 - Platform Generalization
+
+- Microservice Architecture
+- Microservice Architecture Foundation
+- UI and Assessment Engine Separation
+- Service Boundaries
+- Communication Contracts
+- REST API Integration Layer
+- Assessment Engine API
+- Governance Service API
+- Platform Extension Framework
+- Governance Framework Configuration
+- Cross-Domain Assessment Models
+- Reusable Evaluation Workflows
+
+### v0.5.0 - Cloud Foundation
+
+- Cloud-Native Architecture
+- Containerization Strategy
+- Deployment Automation
+- Infrastructure as Code Foundation
+- Environment Management Strategy
+- Observability and Monitoring
+- Service Reliability Framework
+- High Availability Design
+- Secure Governance Workloads
+
+### v0.6.0 - SaaS Foundation
+
+- SaaS Readiness Foundation
+- Multi-Tenant Architecture Foundation
+- Authentication and Authorization Framework
+- Tenant Isolation Strategy
+- Customer Configuration Management
+- Organization-Level Governance Policies
+- Usage Metering Framework
+- Audit and Compliance Framework
+- Customer Administration Portal
+
+## Technical Roadmap
+
+This roadmap represents architectural initiatives that span multiple releases.
+
+### Milestone T1 - Prompt Engineering and Determinism
+
+Target Releases: v0.0.3 – v0.1.0
+
+- Standardize assessment structure
+- Reduce output variability
+- Define assessment criteria and scoring methodology
+- Enable provider-agnostic prompt execution
+- Evaluate consistency across Gemini, OpenAI and Claude
+- Establish deterministic output formats
+
+### Milestone T2 - Provider-Agnostic Architecture
+
+Target Releases: v0.1.0 – v0.2.0
+
+- Decouple business logic from LLM providers
+- Support Gemini, OpenAI, Claude and future providers
+- Allow configurable model selection
+- Implement fallback strategies
+- Establish a unified assessment framework
+
+### Milestone T3 - Microservice Architecture and Platform Generalization
+
+Target Releases: v0.2.0 – v0.5.0
+
+- Separate UI and assessment engine
+- Define service boundaries and communication contracts
+- Evaluate REST API integration
+- Define integration patterns for external systems
+- Decouple governance rules from ITIL-specific implementations
+- Support configurable governance frameworks
+- Enable sector-specific assessment models
+- Create reusable evaluation workflows
+- Allow integration with enterprise platforms
+- Transform the assessment engine into a reusable governance service
+
+Potential sectors:
+
+- Information Technology
+- Healthcare
+- Financial Services
+- Logistics
+- Manufacturing
+- Energy and Utilities
+- Telecommunications
+- Public Sector
+
+### Milestone T4 - Cloud Deployment Strategy
+
+Target Releases: v0.5.0 – v0.6.0
+
+- Evaluate Azure, AWS and GCP architectures
+- Assess containerized deployment models
+- Support scalable assessment processing
+- Evaluate SaaS readiness
+- Assess multi-tenant architecture
+- Define secure processing and governance workloads strategy
 
 ## Author
 
@@ -104,3 +230,4 @@ Portfolio project focused on the intersection of:
 - Change Management
 - Generative AI
 - AI-Assisted Decision Support
+- Governance Decision Intelligence

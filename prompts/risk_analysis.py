@@ -14,16 +14,32 @@ Description:
 Affected System:
 {system}
 
+Environment:
+{environment}
+
+Downtime:
+{downtime}
+
 Rollback Available:
 {rollback}
 
-Return ONLY the following sections:
+Return EXACTLY using this format:
 
-# Risk Level
+Risk Level:
+<Low | Medium | High | Critical>
 
-# Risk Justification
+Risk Score:
+<1-10>
 
-# Recommendations
+Business Impact:
+<Low | Medium | High>
 
-# CAB Opinion
+Risk Justification:
+<text>
+
+Recommendations:
+<text>
+
+CAB Opinion:
+<text>
 """
