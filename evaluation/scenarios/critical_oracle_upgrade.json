@@ -1,0 +1,13 @@
+{
+    "scenario_name": "critical_oracle_upgrade",
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c in production.",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+
+    "expected_risk_level": "Critical",
+    "expected_score_min": 9,
+    "expected_score_max": 10
+}

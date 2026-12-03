@@ -1,0 +1,13 @@
+{
+    "scenario_name": "medium_feature_deployment",
+    "title": "New Dashboard Deployment",
+    "description": "Deploy new reporting dashboard.",
+    "system": "Internal Portal",
+    "environment": "Production",
+    "downtime": "15 minutes",
+    "rollback": "Yes",
+
+    "expected_risk_level": "Medium",
+    "expected_score_min": 4,
+    "expected_score_max": 6
+}

@@ -77,11 +77,11 @@ Architecture diagram available at:
 ### v0.0.4 - Assessment Intelligence
 
 - RFC History
+- Historical Risk Assessment Dataset
 - Historical Analysis
 - Assessment Benchmark Framework
-- Multi-Provider Consistency Evaluation (Gemini, OpenAI, Claude)
-- Historical Risk Assessment Dataset
 - Assessment Quality Metrics
+- Multi-Provider Consistency Evaluation (Gemini, OpenAI, Claude)
 
 ### v0.1.0 - Knowledge Layer
 

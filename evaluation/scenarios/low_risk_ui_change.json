@@ -1,0 +1,13 @@
+{
+    "scenario_name": "low_risk_ui_change",
+    "title": "Homepage Text Update",
+    "description": "Update homepage footer text.",
+    "system": "Corporate Website",
+    "environment": "Production",
+    "downtime": "0",
+    "rollback": "Yes",
+
+    "expected_risk_level": "Low",
+    "expected_score_min": 1,
+    "expected_score_max": 3
+}

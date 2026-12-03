@@ -1,0 +1,13 @@
+{
+    "scenario_name": "high_network_change",
+    "title": "Core Network Reconfiguration",
+    "description": "Update routing configuration on core switches.",
+    "system": "Corporate Network",
+    "environment": "Production",
+    "downtime": "60 minutes",
+    "rollback": "Yes",
+
+    "expected_risk_level": "High",
+    "expected_score_min": 7,
+    "expected_score_max": 8
+}

@@ -14,6 +14,9 @@ from config.settings import MODEL_NAME
 from services.history_analysis_service import (
     calculate_metrics
 )
+from services.benchmark_service import (
+    execute_benchmark
+)
 
 st.set_page_config(
     page_title="ChangeGPT CAB Copilot",
@@ -54,6 +57,26 @@ with col4:
         "Production RFCs",
         metrics["production"]
     )
+
+st.subheader(
+    "Assessment Benchmark"
+)
+
+if st.button(
+    "Run Benchmark"
+):
+
+    with st.spinner(
+        "Running benchmark..."
+    ):
+
+        results = execute_benchmark()
+
+    st.success(
+        "Benchmark completed."
+    )
+
+    st.dataframe(results)
 
 st.subheader("RFC Assessment")
 
