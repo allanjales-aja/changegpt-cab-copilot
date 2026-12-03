@@ -1,0 +1,15 @@
+{
+    "timestamp": "2026-12-03T13:49:13.836779",
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c in production.",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "gemini",
+    "risk_score": 9,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "The Change Advisory Board (CAB) unanimously agrees that proceeding with this RFC without a rollback plan is a critical governance violation and a severe operational risk. While the Oracle upgrade is necessary for lifecycle management, the lack of risk mitigation for failure makes this a non-starter. The RFC must be **REJECTED** until a robust rollback procedure and comprehensive test results from non-production environments are provided.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n9\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThis Request for Change (RFC) carries an unacceptable level of risk due to a combination of high-impact factors: it targets a Production environment, involves a major core database upgrade (Oracle 19c to 21c) underpinning the Customer Portal, and explicitly states that **no rollback plan is available**. A database upgrade failure without a validated rollback strategy could lead to extended, indeterminate downtime, severe financial and reputational loss, and breach of Service Level Agreements (SLAs). \n\nRecommendations:\n1. **Mandatory Rollback Plan:** Reject the RFC in its current state. Require the technical team to develop, document, and fully test a reliable rollback/backout plan (including database snapshot/restore procedures) in a staging environment before resubmission.\n2. **Pre-Implementation Testing:** Ensure the upgrade path (19c to 21c) has been exhaustively tested in both Dev and UAT environments, including application regression testing on the Customer Portal.\n3. **Backup Verification:** Perform a full, verified backup of the production database immediately prior to the change window.\n4. **Maintenance Window & Resources:** Ensure the 30-90 minute downtime window is realistic, with Oracle DBAs and Customer Portal developers on standby for immediate troubleshooting.\n\nCAB Opinion:\nThe Change Advisory Board (CAB) unanimously agrees that proceeding with this RFC without a rollback plan is a critical governance violation and a severe operational risk. While the Oracle upgrade is necessary for lifecycle management, the lack of risk mitigation for failure makes this a non-starter. The RFC must be **REJECTED** until a robust rollback procedure and comprehensive test results from non-production environments are provided."
+}

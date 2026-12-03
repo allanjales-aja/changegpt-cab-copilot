@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-03T14:12:21.963309",
+    "title": "New Dashboard Deployment",
+    "description": "Dashboard Deployment",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30 minutes",
+    "rollback": "Yes",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "risk_score": 5,
+    "risk_level": "Medium",
+    "business_impact": "Medium",
+    "cab_opinion": "The Change Advisory Board (CAB) should approve this RFC subject to verification of adequate testing in a pre-production environment and confirmation of the rollback plan. The 30-minute downtime should be scheduled during a low-traffic maintenance window to minimize customer disruption.",
+    "assessment": "Risk Level:\nMedium\n\nRisk Score:\n5\n\nBusiness Impact:\nMedium\n\nRisk Justification:\nThe change involves deploying a new dashboard to the Customer Portal in the Production environment, which directly impacts end-users and revenue-generating interfaces. While a rollback plan exists and downtime is limited to 30 minutes, deploying directly to production without explicit mention of prior staging/UAT testing introduces a moderate risk of unforeseen bugs, performance degradation, or service disruption during the maintenance window.\n\nRecommendations:\n1. Ensure the deployment has been thoroughly tested in a staging or pre-production environment that mirrors Production.\n2. Define a strict communication plan to notify customers of the 30-minute maintenance window in advance.\n3. Establish clear and measurable post-implementation verification (PIV) criteria to confirm dashboard stability and data accuracy before releasing the portal back to users.\n4. Verify that the rollback procedure has been documented and tested.\n\nCAB Opinion:\nThe Change Advisory Board (CAB) should approve this RFC subject to verification of adequate testing in a pre-production environment and confirmation of the rollback plan. The 30-minute downtime should be scheduled during a low-traffic maintenance window to minimize customer disruption."
+}

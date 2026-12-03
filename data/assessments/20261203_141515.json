@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-03T14:15:15.785199",
+    "title": "Network Infrastructure Change",
+    "description": "Network Infrastructure Change",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "60 minutes",
+    "rollback": "Yes",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "risk_score": 8,
+    "risk_level": "High",
+    "business_impact": "High",
+    "cab_opinion": "Reject in current state due to insufficient information and inadequate risk mitigation details. The change must be resubmitted with a detailed implementation plan, clear justification, and a validated rollback procedure before it can be reconsidered for approval.",
+    "assessment": "Risk Level:\nHigh\n\nRisk Score:\n8\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe RFC proposes a 60-minute downtime in a Production environment affecting a critical customer-facing system (Customer Portal). The description provided is extremely vague (\"Network Infrastructure Change\") and lacks vital details regarding the scope, specific devices involved, implementation plan, pre-checks, and post-implementation testing. Changes to core network infrastructure carry a high inherent risk of cascading failures, unexpected outages, and service degradation for end users.\n\nRecommendations:\n1. Require the requester to provide a comprehensive description of the specific network infrastructure changes being made (e.g., firmware updates, hardware replacement, routing changes).\n2. Mandate a detailed step-by-step implementation and verification plan.\n3. Ensure a thoroughly tested rollback plan is documented and reviewed, given the 60-minute downtime window.\n4. Schedule the change during an approved low-impact maintenance window with appropriate stakeholder communication.\n5. Conduct a peer review of the technical execution plan prior to CAB approval.\n\nCAB Opinion:\nReject in current state due to insufficient information and inadequate risk mitigation details. The change must be resubmitted with a detailed implementation plan, clear justification, and a validated rollback procedure before it can be reconsidered for approval."
+}

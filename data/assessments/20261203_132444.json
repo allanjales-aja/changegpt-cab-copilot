@@ -1,0 +1,14 @@
+{
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c in production.",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "gemini",
+    "risk_score": 9,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "The Change Advisory Board (CAB) unanimously rejects this RFC in its current state due to the unacceptable level of risk introduced by the lack of a rollback plan for a critical production database upgrade. Approval will only be considered once a robust backout strategy is documented, successfully tested in a non-production environment, and presented alongside a comprehensive risk mitigation and communication plan.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n9\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe change involves a major database version upgrade in a Production environment supporting the Customer Portal. The absence of a tested and viable rollback plan (\"Rollback Available: No\") means that if the upgrade fails, encounters critical data corruption, or causes severe post-implementation incompatibility issues, recovery will rely entirely on restoring from backups, leading to extended, unplanned downtime. Furthermore, database upgrades carry inherent risks of query optimization changes, invalid objects, and schema incompatibilities that can directly disrupt customer-facing operations, resulting in significant financial and reputational damage.\n\nRecommendations:\n1. Develop, document, and rigorously test a complete rollback/backout plan (e.g., guaranteed point-in-time recovery strategy, full database backups, and VM snapshots if applicable) before scheduling this RFC for production.\n2. Perform a dry-run of the upgrade in a Production-identical Pre-Production or Staging environment to identify potential errors, estimate exact downtime windows, and validate application compatibility with Oracle 21c.\n3. Conduct comprehensive pre-upgrade and post-upgrade testing, including performance testing, integration testing, and user acceptance testing (UAT) on the Customer Portal.\n4. Establish a strict out-of-hours maintenance window with heightened monitoring and immediate availability of DBA and application support escalation teams.\n\nCAB Opinion:\nThe Change Advisory Board (CAB) unanimously rejects this RFC in its current state due to the unacceptable level of risk introduced by the lack of a rollback plan for a critical production database upgrade. Approval will only be considered once a robust backout strategy is documented, successfully tested in a non-production environment, and presented alongside a comprehensive risk mitigation and communication plan."
+}

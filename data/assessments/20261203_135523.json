@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-03T13:55:23.789837",
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c in production.",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "risk_score": 9,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "The Change Advisory Board (CAB) must reject this RFC as submitted. While upgrading Oracle 19c to 21c is a necessary lifecycle activity, performing a production database upgrade without a validated rollback mechanism violates fundamental ITIL change management principles. The risk to the Customer Portal is unacceptable. The change owner must return with a revised plan including a verified rollback strategy, thorough test results from a staging environment, and a detailed contingency timeline before CAB will reconsider approval.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n9\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThis RFC proposes a major database upgrade in a Production environment supporting a critical Customer Portal with zero rollback capability. Although a downtime window is defined, the lack of a tested rollback plan introduces a severe single point of failure. If the upgrade fails, encounters data corruption, or causes severe post-implementation application incompatibility, the business faces extended outage times, significant financial loss, reputational damage, and potential data loss with no rapid recovery path.\n\nRecommendations:\n1. Reject the RFC in its current state until a robust, tested rollback plan is provided.\n2. Require a full dry-run of the upgrade and rollback procedure in a Staging/Pre-production environment that mirrors Production.\n3. Ensure comprehensive pre-upgrade database backups and transaction logs are verified.\n4. Establish a strict Post-Implementation Review (PIR) and enhanced monitoring plan for the Customer Portal post-upgrade.\n5. Define clear, time-bound go/no-go decision gates during the maintenance window.\n\nCAB Opinion:\nThe Change Advisory Board (CAB) must reject this RFC as submitted. While upgrading Oracle 19c to 21c is a necessary lifecycle activity, performing a production database upgrade without a validated rollback mechanism violates fundamental ITIL change management principles. The risk to the Customer Portal is unacceptable. The change owner must return with a revised plan including a verified rollback strategy, thorough test results from a staging environment, and a detailed contingency timeline before CAB will reconsider approval."
+}

@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-03T14:09:14.411776",
+    "title": "Homepage Text Update",
+    "description": "Text Update",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "0",
+    "rollback": "Yes",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "risk_score": 2,
+    "risk_level": "Low",
+    "business_impact": "Low",
+    "cab_opinion": "Approved as a Low-Risk change. Due to the negligible impact and low complexity, this RFC does not require full CAB review and can be expedited according to standard Change Enablement procedures for minor content updates.",
+    "assessment": "Risk Level:\nLow\n\nRisk Score:\n2\n\nBusiness Impact:\nLow\n\nRisk Justification:\nThe requested change involves a simple text update on the Customer Portal homepage in the production environment. No underlying code architecture, database schemas, or core functionalities are being modified. The change carries zero downtime and includes a verified rollback plan (reverting the text). The probability of causing a service disruption or negatively impacting business operations is minimal.\n\nRecommendations:\n1. Ensure the updated text is proofread and approved by appropriate business/communications stakeholders prior to implementation.\n2. Perform a quick visual verification on the Customer Portal post-implementation to confirm correct rendering and formatting.\n3. Schedule the change during standard operational hours or a low-traffic window as a standard or normal low-risk change, per organizational policy.\n\nCAB Opinion:\nApproved as a Low-Risk change. Due to the negligible impact and low complexity, this RFC does not require full CAB review and can be expedited according to standard Change Enablement procedures for minor content updates."
+}

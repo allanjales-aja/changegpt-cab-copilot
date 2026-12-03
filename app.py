@@ -6,6 +6,14 @@ from services.risk_service import (
 from services.history_service import (
     save_assessment
 )
+from services.parser_service import (
+    parse_assessment
+)
+from datetime import datetime
+from config.settings import MODEL_NAME
+from services.history_analysis_service import (
+    calculate_metrics
+)
 
 st.set_page_config(
     page_title="ChangeGPT CAB Copilot",
@@ -14,6 +22,38 @@ st.set_page_config(
 )
 
 st.title("⚡ ChangeGPT CAB Copilot")
+
+metrics = calculate_metrics()
+
+st.subheader(
+    "Historical Analysis"
+)
+
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+    st.metric(
+        "Total RFCs",
+        metrics["total"]
+    )
+
+with col2:
+    st.metric(
+        "Average Score",
+        metrics["average_score"]
+    )
+
+with col3:
+    st.metric(
+        "Critical RFCs",
+        metrics["critical"]
+    )
+
+with col4:
+    st.metric(
+        "Production RFCs",
+        metrics["production"]
+    )
 
 st.subheader("RFC Assessment")
 
@@ -79,7 +119,12 @@ if st.button("Analyze Change"):
     
     st.markdown(result)
     
+    parsed = parse_assessment(
+    result
+    )
+    
     record = {
+    "timestamp": datetime.now().isoformat(),
     "title": title,
     "description": description,
     "system": system,
@@ -87,6 +132,19 @@ if st.button("Analyze Change"):
     "downtime": downtime,
     "rollback": rollback,
     "provider": "gemini",
+    "model": MODEL_NAME,
+    "risk_score":
+        parsed["risk_score"],
+
+    "risk_level":
+        parsed["risk_level"],
+
+    "business_impact":
+        parsed["business_impact"],
+
+    "cab_opinion":
+        parsed["cab_opinion"],
+
     "assessment": result
     }
 
