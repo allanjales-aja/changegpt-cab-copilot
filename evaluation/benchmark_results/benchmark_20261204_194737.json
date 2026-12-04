@@ -1,0 +1,53 @@
+{
+    "timestamp": "2026-12-04T19:47:37.427695",
+    "results": [
+        {
+            "scenario": "critical_oracle_upgrade",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "expected_level": "Critical",
+            "obtained_level": "Critical",
+            "expected_score_range": "9-10",
+            "obtained_score": 9,
+            "level_pass": true,
+            "score_pass": true,
+            "benchmark_pass": true
+        },
+        {
+            "scenario": "high_network_change",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "expected_level": "High",
+            "obtained_level": "High",
+            "expected_score_range": "7-8",
+            "obtained_score": 8,
+            "level_pass": true,
+            "score_pass": true,
+            "benchmark_pass": true
+        },
+        {
+            "scenario": "low_risk_ui_change",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "expected_level": "Low",
+            "obtained_level": "Low",
+            "expected_score_range": "1-3",
+            "obtained_score": 3,
+            "level_pass": true,
+            "score_pass": true,
+            "benchmark_pass": true
+        },
+        {
+            "scenario": "medium_feature_deployment",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "expected_level": "Medium",
+            "obtained_level": "Medium",
+            "expected_score_range": "4-6",
+            "obtained_score": 5,
+            "level_pass": true,
+            "score_pass": true,
+            "benchmark_pass": true
+        }
+    ]
+}

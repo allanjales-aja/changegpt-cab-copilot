@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-04T19:44:11.323603",
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c in production.",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "risk_score": 8,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "Formal CAB approval required. Potential rejection due to missing rollback plan and high-risk production impact. The change should be rejected until a tested rollback strategy is established and risk mitigations are deemed sufficient.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n8 (Wait, let's calculate: Business Criticality (Customer Portal, revenue/customer impact) = 3 + Environment (Production) = 3 + Rollback (Not Available) = 2 + Complexity (Oracle Major Upgrade) = 2. Total = 10.)\nRisk Score:\n10\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe change involves a major database upgrade (Oracle 19c to 21c) on the Production environment supporting a customer-facing system (Customer Portal) with significant downtime (30-90 minutes). Furthermore, a rollback plan is not available, which adds maximum risk to service stability and business continuity.\n\nRecommendations:\nDo not approve the change in its current state. Require the development and rigorous testing of a verified rollback plan before resubmission. Ensure comprehensive testing evidence is provided, stakeholder communications are scheduled, and the change is scheduled during an approved maintenance window with appropriate CAB oversight.\n\nCAB Opinion:\nFormal CAB approval required. Potential rejection due to missing rollback plan and high-risk production impact. The change should be rejected until a tested rollback strategy is established and risk mitigations are deemed sufficient."
+}

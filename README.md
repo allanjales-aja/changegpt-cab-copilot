@@ -96,15 +96,15 @@ Previously Evaluated:
 
 ### v0.1.0 - Knowledge Layer
 
-- RAG Implementation
 - ITIL Knowledge Base
 - Policy-Aware Assessments
 - Standardized Assessment Framework
 - Deterministic Assessment Methodology
 - Structured Risk Scoring Model
-- Provider-Agnostic Prompt Framework
 - Assessment Benchmark Integration
 - Unified Assessment Output Format
+- Provider-Agnostic Prompt Framework
+- RAG Implementation
 - Multi-Provider Assessment Validation (Gemini, OpenAI, Claude)
 
 ### v0.2.0 - Assessment Engine Architecture

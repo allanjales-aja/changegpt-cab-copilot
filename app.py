@@ -23,6 +23,9 @@ from services.benchmark_service import (
 from services.benchmark_history_service import (
     save_benchmark_results
 )
+from services.framework_validation_service import (
+    validate_framework
+)
 
 st.set_page_config(
     page_title="ChangeGPT CAB Copilot",
@@ -196,6 +199,23 @@ if st.button("Analyze Change"):
     parsed = parse_assessment(
     result
     )
+    
+    validation_report = (
+        validate_framework(
+            result,
+            parsed,
+            environment,
+            rollback
+        )
+    )
+
+    with st.expander(
+        "Framework Validation"
+    ):
+
+        st.json(
+            validation_report
+        )
     
     record = {
     "timestamp": datetime.now().isoformat(),
