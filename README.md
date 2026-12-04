@@ -18,18 +18,21 @@ While the current implementation focuses on ITIL 4 Change Enablement and RFC ass
 
 ## Current Version
 
-### v0.0.3 - Structured Risk Assessment
+### v0.0.4 - Assessment Intelligence
 
-✅ Structured Risk Score
-✅ Environment Classification
-✅ Downtime Assessment
-✅ Enhanced CAB Recommendations
+✅ RFC History
+✅ Historical Risk Assessment Dataset
+✅ Historical Analysis
+✅ Assessment Benchmark Framework
+✅ Benchmark Results Repository
+✅ Assessment Quality Metrics
+✅ Multi-Provider Consistency Evaluation Framework
 
 ## Architecture
 
 Architecture diagram available at:
 
-`docs/architecture/architecture-v0.0.2.png`
+`docs/architecture/architecture-v0.0.4.png`
 
 ## Technology Stack
 
@@ -43,7 +46,14 @@ Architecture diagram available at:
 
 ### Generative AI
 
+Current Models:
+
+- Google Gemini 3.6 Flash
+
+Previously Evaluated:
+
 - Google Gemini 3.5 Flash Lite
+- Google Gemini 3.1 Flash Lite
 
 ### Configuration
 
@@ -72,16 +82,17 @@ Architecture diagram available at:
 - Downtime Assessment
 - Enhanced CAB Recommendations
 
-## Roadmap
-
 ### v0.0.4 - Assessment Intelligence
 
 - RFC History
 - Historical Risk Assessment Dataset
 - Historical Analysis
 - Assessment Benchmark Framework
+- Benchmark Results Repository
 - Assessment Quality Metrics
-- Multi-Provider Consistency Evaluation (Gemini, OpenAI, Claude)
+- Multi-Provider Consistency Evaluation Framework
+
+## Roadmap
 
 ### v0.1.0 - Knowledge Layer
 
@@ -122,7 +133,6 @@ Architecture diagram available at:
 ### v0.4.0 - Platform Generalization
 
 - Microservice Architecture
-- Microservice Architecture Foundation
 - UI and Assessment Engine Separation
 - Service Boundaries
 - Communication Contracts
@@ -185,7 +195,7 @@ Target Releases: v0.1.0 – v0.2.0
 
 ### Milestone T3 - Microservice Architecture and Platform Generalization
 
-Target Releases: v0.2.0 – v0.5.0
+Target Releases: v0.2.0 – v0.4.0
 
 - Separate UI and assessment engine
 - Define service boundaries and communication contracts

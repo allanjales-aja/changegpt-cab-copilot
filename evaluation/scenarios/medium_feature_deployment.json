@@ -4,7 +4,7 @@
     "description": "Deploy new reporting dashboard.",
     "system": "Internal Portal",
     "environment": "Production",
-    "downtime": "15 minutes",
+    "downtime": "30 minutes",
     "rollback": "Yes",
 
     "expected_risk_level": "Medium",

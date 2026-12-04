@@ -1,5 +1,3 @@
-# services/benchmark_service.py
-
 import json
 import os
 
@@ -9,6 +7,10 @@ from services.risk_service import (
 
 from services.parser_service import (
     parse_assessment
+)
+from config.settings import (
+    CURRENT_PROVIDER,
+    MODEL_NAME
 )
 
 
@@ -107,30 +109,45 @@ def execute_benchmark():
             obtained_level
             == expected_level
         )
-
-        benchmark_results.append(
-            {
-                "scenario":
-                    scenario["scenario_name"],
-
-                "expected_level":
-                    expected_level,
-
-                "obtained_level":
-                    obtained_level,
-
-                "expected_score_range":
-                    f"{expected_min}-{expected_max}",
-
-                "obtained_score":
-                    obtained_score,
-
-                "level_pass":
-                    level_pass,
-
-                "score_pass":
-                    score_pass
-            }
+        
+        benchmark_pass = (
+            level_pass
+            and score_pass
         )
+        
+        benchmark_results.append(
+        {
+        "scenario":
+            scenario["scenario_name"],
+
+        "provider":
+            CURRENT_PROVIDER,
+
+        "model":
+            MODEL_NAME,
+
+        "expected_level":
+            expected_level,
+
+        "obtained_level":
+            obtained_level,
+
+        "expected_score_range":
+            f"{expected_min}-{expected_max}",
+
+        "obtained_score":
+            obtained_score,
+
+        "level_pass":
+            level_pass,
+
+        "score_pass":
+            score_pass,
+
+        "benchmark_pass":
+            benchmark_pass
+        }
+        )
+
 
     return benchmark_results

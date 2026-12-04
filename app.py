@@ -10,12 +10,18 @@ from services.parser_service import (
     parse_assessment
 )
 from datetime import datetime
-from config.settings import MODEL_NAME
+from config.settings import (
+    CURRENT_PROVIDER,
+    MODEL_NAME
+)
 from services.history_analysis_service import (
     calculate_metrics
 )
 from services.benchmark_service import (
     execute_benchmark
+)
+from services.benchmark_history_service import (
+    save_benchmark_results
 )
 
 st.set_page_config(
@@ -71,12 +77,57 @@ if st.button(
     ):
 
         results = execute_benchmark()
+        
+        save_benchmark_results(
+            results
+        )
 
+
+    passed = sum(
+        1
+        for result in results
+        if result["benchmark_pass"]
+    )
+
+    total = len(results)
+
+    success_rate = (
+        passed / total
+    ) * 100
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+
+        st.metric(
+            "Passed",
+            passed
+        )
+
+    with col2:
+
+        st.metric(
+            "Total",
+            total
+        )
+
+    with col3:
+
+        st.metric(
+            "Success Rate",
+            f"{success_rate:.0f}%"
+        )
+
+    st.dataframe(
+        results
+    )
+    
     st.success(
         "Benchmark completed."
     )
-
-    st.dataframe(results)
+    st.info(
+    "Benchmark results saved."
+    )
 
 st.subheader("RFC Assessment")
 
@@ -154,7 +205,7 @@ if st.button("Analyze Change"):
     "environment": environment,
     "downtime": downtime,
     "rollback": rollback,
-    "provider": "gemini",
+    "provider": CURRENT_PROVIDER,
     "model": MODEL_NAME,
     "risk_score":
         parsed["risk_score"],
