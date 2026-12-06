@@ -26,6 +26,9 @@ from services.benchmark_history_service import (
 from services.framework_validation_service import (
     validate_framework
 )
+from services.retrieval_service import (
+    retrieve_knowledge
+)
 
 st.set_page_config(
     page_title="ChangeGPT CAB Copilot",
@@ -191,8 +194,37 @@ if st.button("Analyze Change"):
             downtime,
             rollback
         )
+    with st.expander(
+        "Knowledge Retrieved"
+    ):
 
+        knowledge = retrieve_knowledge(
+            title,
+            description,
+            system,
+            environment,
+            downtime,
+            rollback
+        )
+
+        st.text_area(
+            "",
+            knowledge,
+            height=300
+        )
+    
     st.success("Analysis Completed")
+    
+    with st.expander(
+        "Retrieved Knowledge",
+        expanded=False
+    ):
+
+        st.write(
+            f"Retrieved Characters: {len(knowledge)}"
+        )
+
+        st.text(knowledge)
     
     st.markdown(result)
     

@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-05T22:32:02.160454",
+    "title": "Customer Portal Release",
+    "description": "Deploy business improvements for customer access management.",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "Customer Portal",
+    "rollback": "No",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "risk_score": 10,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "The Change Advisory Board (CAB) unanimously rejects this Request for Change (RFC) in its current state. Deploying to a production environment without a verified rollback mechanism introduces severe unmitigated risk to business operations and customer satisfaction. The change must be placed on hold until a reliable rollback strategy is established and all testing evidence is provided.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n10\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe change involves deploying business improvements to a production-grade Customer Portal with associated downtime. Most critically, the RFC explicitly states that no rollback is available (`Rollback Available: No`). Under the ChangeGPT Assessment Framework, deploying to production without rollback capability and with direct customer-facing impact represents an unacceptable operational risk and violates the core principles of risk-based decision making, service stability, and rollback readiness.\n\nRecommendations:\n1. Develop, document, and thoroughly test a comprehensive rollback and recovery plan before resubmitting the RFC.\n2. Provide explicit testing evidence and validation results from staging environments.\n3. Conduct a formal stakeholder communication plan regarding potential downtime and customer impact.\n4. Re-evaluate technical complexity and operational readiness to ensure minimum business disruption.\n\nCAB Opinion:\nThe Change Advisory Board (CAB) unanimously rejects this Request for Change (RFC) in its current state. Deploying to a production environment without a verified rollback mechanism introduces severe unmitigated risk to business operations and customer satisfaction. The change must be placed on hold until a reliable rollback strategy is established and all testing evidence is provided."
+}

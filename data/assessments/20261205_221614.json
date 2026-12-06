@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-05T22:16:14.894091",
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c in production.",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "risk_score": 10,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "The Change Advisory Board (CAB) unanimously rejects this change request. Proceeding with a major database upgrade in a production environment without a verified rollback plan violates core production change policies and ITIL 4 principles of risk management, service stability, and business protection. Approval must be withheld until all required risk mitigation evidence and operational readiness criteria are met.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n10\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe change involves a major production database upgrade (Oracle 19c to 21c) for a critical Customer Portal with 30-90 minutes of expected downtime. Crucially, the RFC explicitly states that no rollback is available (\"Rollback Available: No\"). Under the Production Change Policy and ITIL 4 Change Enablement guidelines, any high-impact production change lacking a rollback procedure, estimated rollback duration, recovery validation steps, implementation steps, testing evidence, and stakeholder communication presents an unacceptable operational risk and violates mandatory compliance requirements.\n\nRecommendations:\n1. Halt the change request immediately until a comprehensive rollback procedure, estimated rollback duration, and recovery validation steps are fully defined.\n2. Provide documented testing evidence from non-production environments validating the upgrade path and application compatibility with Oracle 21c.\n3. Define granular, step-by-step implementation instructions.\n4. Identify and formally document the communication plan for impacted stakeholders regarding the 30-90 minute downtime window.\n5. Resubmit the RFC with all mandatory policy requirements addressed.\n\nCAB Opinion:\nThe Change Advisory Board (CAB) unanimously rejects this change request. Proceeding with a major database upgrade in a production environment without a verified rollback plan violates core production change policies and ITIL 4 principles of risk management, service stability, and business protection. Approval must be withheld until all required risk mitigation evidence and operational readiness criteria are met."
+}

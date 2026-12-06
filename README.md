@@ -118,6 +118,9 @@ Previously Evaluated:
 - LLM Fallback Strategies
 - Unified Assessment Framework
 - Assessment Engine Abstraction Layer
+	- Governance Assessment API Foundation
+	- Experimental Web Client Architecture (Puter.js Evaluation)
+
 
 ### v0.3.0 - Agentic Governance
 
@@ -129,6 +132,7 @@ Previously Evaluated:
 - Executive Summary Agent
 - Agent Orchestration Framework
 - Governance Decision Service Foundation
+	- API-Driven Agent Integration
 
 ### v0.4.0 - Platform Generalization
 
@@ -192,6 +196,16 @@ Target Releases: v0.1.0 – v0.2.0
 - Allow configurable model selection
 - Implement fallback strategies
 - Establish a unified assessment framework
+
+	###Milestone T2.5 - Web Client Architecture
+	Target Releases: v0.2.0 – v0.3.0
+	
+	- Evaluate browser-based AI execution
+	- Evaluate Puter.js integration
+	- Decouple AI execution from governance services
+	- Establish API-driven communication patterns
+	- Validate alternative frontend architectures
+	- Preserve backend governance rule ownership
 
 ### Milestone T3 - Microservice Architecture and Platform Generalization
 

@@ -10,8 +10,9 @@ from services.knowledge_service import (
 from prompts.assessment_framework import (
     ASSESSMENT_FRAMEWORK
 )
-
-knowledge = load_knowledge()
+from services.retrieval_service import (
+    retrieve_knowledge
+)
 
 def analyze_change(
     title,
@@ -21,6 +22,15 @@ def analyze_change(
     downtime,
     rollback
 ):
+    knowledge = retrieve_knowledge(
+    title,
+    description,
+    system,
+    environment,
+    downtime,
+    rollback
+    )
+    
     prompt = f"""
     {ASSESSMENT_FRAMEWORK}
     

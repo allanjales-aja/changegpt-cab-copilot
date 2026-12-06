@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-05T22:50:45.550806",
+    "title": "Core Database Maintenance",
+    "description": "Routine maintenance activity.",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "Yes",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "risk_score": 8,
+    "risk_level": "High",
+    "business_impact": "High",
+    "cab_opinion": "The Change Advisory Board (CAB) must review this request given its high-risk classification and significant production downtime impact. Approval should be withheld until the change request is updated to meet all Production Change Policy requirements—specifically concerning implementation steps, rollback readiness, testing evidence, and risk mitigation. The current RFC fails to provide the necessary traceability and operational readiness details required for authorized deployment.",
+    "assessment": "Risk Level:\nHigh\n\nRisk Score:\n8\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe change involves routine maintenance on the Core Database affecting the Customer Portal in a production environment, resulting in significant downtime (30-90 minutes). According to the Production Change Policy and ITIL 4 Change Enablement framework, changes affecting critical production services with extended downtime carry substantial operational risk and business impact. The provided RFC lacks crucial information required for proper evaluation, including detailed implementation steps, a defined rollback procedure with recovery validation steps, testing evidence, risk mitigation evidence, and stakeholder communication plans. Because high-risk changes require rigorous evaluation of rollback readiness, risk mitigation, and approval traceability, the current lack of documentation elevates the risk profile.\n\nRecommendations:\n1. Provide comprehensive, step-by-step implementation procedures.\n2. Define a detailed rollback procedure, including estimated rollback duration and explicit recovery validation steps.\n3. Attach robust testing evidence from a pre-production environment.\n4. Establish and document a clear stakeholder communication plan outlining the 30-90 minute downtime impact.\n5. Submit complete risk mitigation evidence and ensure all prerequisites for high-risk changes are satisfied prior to seeking approval.\n\nCAB Opinion:\nThe Change Advisory Board (CAB) must review this request given its high-risk classification and significant production downtime impact. Approval should be withheld until the change request is updated to meet all Production Change Policy requirements—specifically concerning implementation steps, rollback readiness, testing evidence, and risk mitigation. The current RFC fails to provide the necessary traceability and operational readiness details required for authorized deployment."
+}

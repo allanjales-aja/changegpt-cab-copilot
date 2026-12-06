@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-05T22:36:28.622148",
+    "title": "Core Database Maintenance",
+    "description": "Routine maintenance activity.",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "Yes",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "risk_score": 8,
+    "risk_level": "High",
+    "business_impact": "High",
+    "cab_opinion": "The Change Advisory Board recommends rejecting this RFC in its current state due to insufficient risk assessment data, lack of testing evidence, and vague scope description. The potential high business impact on the Customer Portal in the Production environment requires strict adherence to risk-based decision making and traceability before any authorization can be considered.",
+    "assessment": "Risk Level:\nHigh\n\nRisk Score:\n8\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe change involves routine maintenance on the core database affecting the Customer Portal in a Production environment, with a potential downtime of 30-90 minutes. Per the ITIL 4 framework, this request lacks essential assessment considerations: there is no mention of testing evidence, technical complexity details, operational readiness, or stakeholder communication plans. Additionally, the description is vague (\"Routine maintenance activity\"), and while rollback is stated as available, the lack of documented verification increases operational risk and threatens service stability.\n\nRecommendations:\n- Provide comprehensive testing evidence and execution plans prior to authorization.\n- Detail the technical steps, exact potential impact, and mitigation strategies for the 30-90 minutes of downtime.\n- Ensure formal stakeholder communication and operational readiness plans are attached.\n- Clearly define the rollback procedure and verify its validity before scheduling.\n\nCAB Opinion:\nThe Change Advisory Board recommends rejecting this RFC in its current state due to insufficient risk assessment data, lack of testing evidence, and vague scope description. The potential high business impact on the Customer Portal in the Production environment requires strict adherence to risk-based decision making and traceability before any authorization can be considered."
+}

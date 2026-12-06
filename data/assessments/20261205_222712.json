@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-05T22:27:12.918442",
+    "title": "CAB Approval Request",
+    "description": "Production release requiring CAB approval.",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "risk_score": 10,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "Formal CAB approval required. This change should be rejected in its current state due to the complete absence of a rollback plan and unacceptable operational risk.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n10\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe change involves a production deployment on a customer-facing service (Customer Portal) with significant expected downtime (30-90 minutes) and, most critically, no rollback plan available. According to the mandatory review conditions and policy requirements, a missing rollback plan combined with production and customer-facing impacts elevates the risk to the highest possible level.\n\nRecommendations:\nDo not approve the change in its current state. The change request must be placed on hold until a comprehensive implementation plan, documented testing evidence, stakeholder communication plan, and a fully defined and validated rollback procedure with estimated rollback duration and recovery steps are provided.\n\nCAB Opinion:\nFormal CAB approval required. This change should be rejected in its current state due to the complete absence of a rollback plan and unacceptable operational risk."
+}
