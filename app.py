@@ -12,7 +12,9 @@ from services.parser_service import (
 from datetime import datetime
 from config.settings import (
     CURRENT_PROVIDER,
-    MODEL_NAME
+    MODEL_NAME,
+    MODEL_PROVIDER,
+    PUTER_MODEL
 )
 from services.history_analysis_service import (
     calculate_metrics
@@ -28,6 +30,12 @@ from services.framework_validation_service import (
 )
 from services.retrieval_service import (
     retrieve_knowledge
+)
+from services.risk_service import (
+    prepare_change_analysis
+)
+from services.puter_component_service import (
+    render_puter_component
 )
 
 st.set_page_config(
@@ -75,7 +83,8 @@ st.subheader(
 )
 
 if st.button(
-    "Run Benchmark"
+    "Run Benchmark",
+    disabled=MODEL_PROVIDER == "puter"
 ):
 
     with st.spinner(
@@ -152,6 +161,16 @@ if st.button(
 
 st.subheader("RFC Assessment")
 
+st.caption(
+    f"Provider: {CURRENT_PROVIDER} | Model: {MODEL_NAME}"
+)
+
+if MODEL_PROVIDER == "puter":
+    st.info(
+        "Puter.js runs in your browser. The AI request will use your "
+        "Puter account and usage allowance."
+    )
+
 title = st.text_input("Change Title")
 
 description = st.text_area("Change Description")
@@ -177,6 +196,66 @@ rollback = st.selectbox(
     ["Yes", "No"]
 )
 
+def display_assessment(result, title, description, system, environment, downtime, rollback, knowledge):
+    with st.expander(
+        "Knowledge Retrieved"
+    ):
+        st.text_area(
+            "Knowledge Retrieved",
+            knowledge,
+            height=300,
+            label_visibility="collapsed"
+        )
+
+    st.success("Analysis Completed")
+
+    with st.expander(
+        "Retrieved Knowledge",
+        expanded=False
+    ):
+        st.write(
+            f"Retrieved Characters: {len(knowledge)}"
+        )
+        st.text(knowledge)
+
+    st.markdown(result)
+
+    parsed = parse_assessment(result)
+
+    validation_report = validate_framework(
+        result,
+        parsed,
+        environment,
+        rollback
+    )
+
+    with st.expander(
+        "Framework Validation"
+    ):
+        st.json(validation_report)
+
+    record = {
+        "timestamp": datetime.now().isoformat(),
+        "title": title,
+        "description": description,
+        "system": system,
+        "environment": environment,
+        "downtime": downtime,
+        "rollback": rollback,
+        "provider": CURRENT_PROVIDER,
+        "model": MODEL_NAME,
+        "risk_score": parsed["risk_score"],
+        "risk_level": parsed["risk_level"],
+        "business_impact": parsed["business_impact"],
+        "cab_opinion": parsed["cab_opinion"],
+        "assessment": result
+    }
+
+    save_assessment(record)
+
+    st.info("Assessment saved successfully.")
+
+
 if st.button("Analyze Change"):
 
     errors = []
@@ -199,9 +278,8 @@ if st.button("Analyze Change"):
 
         st.stop()
 
-    with st.spinner("Analyzing change..."):
-
-        result = analyze_change(
+    if MODEL_PROVIDER == "puter":
+        prompt, knowledge = prepare_change_analysis(
             title,
             description,
             system,
@@ -209,9 +287,20 @@ if st.button("Analyze Change"):
             downtime,
             rollback
         )
-    with st.expander(
-        "Knowledge Retrieved"
-    ):
+        st.session_state["puter_prompt"] = prompt
+        st.session_state["puter_knowledge"] = knowledge
+        st.session_state["puter_assessment_pending"] = True
+        st.rerun()
+    else:
+        with st.spinner("Analyzing change..."):
+            result = analyze_change(
+                title,
+                description,
+                system,
+                environment,
+                downtime,
+                rollback
+            )
 
         knowledge = retrieve_knowledge(
             title,
@@ -221,77 +310,41 @@ if st.button("Analyze Change"):
             downtime,
             rollback
         )
-
-        st.text_area(
-            "Knowledge Retrieved",
-            knowledge,
-            height=300,
-            label_visibility="collapsed"
-        )
-    
-    st.success("Analysis Completed")
-    
-    with st.expander(
-        "Retrieved Knowledge",
-        expanded=False
-    ):
-
-        st.write(
-            f"Retrieved Characters: {len(knowledge)}"
-        )
-
-        st.text(knowledge)
-    
-    st.markdown(result)
-    
-    parsed = parse_assessment(
-    result
-    )
-    
-    validation_report = (
-        validate_framework(
+        display_assessment(
             result,
-            parsed,
+            title,
+            description,
+            system,
             environment,
-            rollback
+            downtime,
+            rollback,
+            knowledge
         )
+
+if (
+    MODEL_PROVIDER == "puter"
+    and st.session_state.get("puter_assessment_pending", False)
+):
+    puter_result = render_puter_component(
+        st.session_state["puter_prompt"],
+        PUTER_MODEL
     )
 
-    with st.expander(
-        "Framework Validation"
-    ):
+    if isinstance(puter_result, dict):
+        st.session_state["puter_assessment_pending"] = False
 
-        st.json(
-            validation_report
-        )
-    
-    record = {
-    "timestamp": datetime.now().isoformat(),
-    "title": title,
-    "description": description,
-    "system": system,
-    "environment": environment,
-    "downtime": downtime,
-    "rollback": rollback,
-    "provider": CURRENT_PROVIDER,
-    "model": MODEL_NAME,
-    "risk_score":
-        parsed["risk_score"],
-
-    "risk_level":
-        parsed["risk_level"],
-
-    "business_impact":
-        parsed["business_impact"],
-
-    "cab_opinion":
-        parsed["cab_opinion"],
-
-    "assessment": result
-    }
-
-    save_assessment(record)
-    
-    st.info(
-    "Assessment saved successfully."
-    )
+        if puter_result.get("error"):
+            st.error(
+                f"Puter.js error: {puter_result['error']}"
+            )
+        else:
+            display_assessment(
+                puter_result["text"],
+                title,
+                description,
+                system,
+                environment,
+                downtime,
+                rollback,
+                st.session_state["puter_knowledge"]
+            )

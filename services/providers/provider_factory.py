@@ -1,26 +1,26 @@
 from services.providers.gemini_provider import (
     GeminiProvider
 )
+from services.providers.puter_provider import (
+    PuterProvider
+)
 from config.settings import (
     MODEL_PROVIDER
 )
 
 
-def get_provider(
-    MODEL_PROVIDER
-):
+def get_provider():
 
     if MODEL_PROVIDER == "gemini":
 
         return GeminiProvider()
 
-    if MODEL_PROVIDER == "openai":
+    if MODEL_PROVIDER == "puter":
 
-        return OpenAIProvider()
-
-    if MODEL_PROVIDER == "claude":
-
-        return ClaudeProvider()
+        raise RuntimeError(
+            "Puter.js is browser-side. Use the Streamlit Puter.js component "
+            "for assessments; this provider is not available in server-side benchmarks."
+        )
 
     raise ValueError(
         "Unsupported provider"

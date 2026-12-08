@@ -2,7 +2,7 @@ from prompts.assessment_framework import (
     ASSESSMENT_FRAMEWORK
 )
 
-from prompts.risk_analysis_prompt import (
+from prompts.risk_analysis import (
     RISK_ANALYSIS_PROMPT
 )
 

@@ -28,6 +28,30 @@ def analyze_change(
     downtime,
     rollback
 ):
+    prompt, knowledge = prepare_change_analysis(
+        title,
+        description,
+        system,
+        environment,
+        downtime,
+        rollback
+    )
+
+    provider = get_provider()
+
+    return provider.generate(
+        prompt
+    )
+
+
+def prepare_change_analysis(
+    title,
+    description,
+    system,
+    environment,
+    downtime,
+    rollback
+):
     query = f"""
     Title:
     {title}
@@ -78,13 +102,5 @@ def analyze_change(
         rollback=rollback,
         knowledge=knowledge
     )
-        
-    print(prompt)
 
-    provider = get_provider()
-    
-    response = provider.generate(
-        prompt
-    )
-    
-    return response
+    return prompt, knowledge
