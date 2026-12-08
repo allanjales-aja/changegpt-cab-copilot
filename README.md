@@ -18,15 +18,20 @@ While the current implementation focuses on ITIL 4 Change Enablement and RFC ass
 
 ## Current Version
 
-### v0.0.4 - Assessment Intelligence
+### v0.1.0 - Knowledge Layer
 
-✅ RFC History
-✅ Historical Risk Assessment Dataset
-✅ Historical Analysis
-✅ Assessment Benchmark Framework
-✅ Benchmark Results Repository
-✅ Assessment Quality Metrics
-✅ Multi-Provider Consistency Evaluation Framework
+✅ ITIL Knowledge Base
+✅ Policy-Aware Assessments
+✅ Standardized Assessment Framework
+✅ Deterministic Assessment Methodology
+✅ Structured Risk Scoring Model
+✅ Assessment Benchmark Integration
+✅ Unified Assessment Output Format
+✅ RAG Implementation
+✅ Unified Assessment Framework
+✅ Model Provider Abstraction Layer
+✅ Multi-Provider Assessment Validation Foundation
+✅ Provider-Agnostic Prompt Framework
 
 ## Architecture
 
@@ -48,11 +53,12 @@ Architecture diagram available at:
 
 Current Models:
 
-- Google Gemini 3.6 Flash
+- Google Gemini 3.5 Flash Lite
+- Google Gemini Embedding 1
 
 Previously Evaluated:
 
-- Google Gemini 3.5 Flash Lite
+- Google Gemini 3.6 Flash
 - Google Gemini 3.1 Flash Lite
 
 ### Configuration
@@ -92,8 +98,6 @@ Previously Evaluated:
 - Assessment Quality Metrics
 - Multi-Provider Consistency Evaluation Framework
 
-## Roadmap
-
 ### v0.1.0 - Knowledge Layer
 
 - ITIL Knowledge Base
@@ -103,24 +107,36 @@ Previously Evaluated:
 - Structured Risk Scoring Model
 - Assessment Benchmark Integration
 - Unified Assessment Output Format
-- Provider-Agnostic Prompt Framework
 - RAG Implementation
-- Multi-Provider Assessment Validation (Gemini, OpenAI, Claude)
+- Unified Assessment Framework
+- Model Provider Abstraction Layer
+- Multi-Provider Assessment Validation Foundation
+- Provider-Agnostic Prompt Framework
+
+## Roadmap
+
+### v0.1.1 - Provider Evaluation Release
+
+- Puter.js Evaluation
+- Ollama Evaluation
+- Grok Evaluation
+- Local LLM Benchmarking
+- Multi-Provider Assessment Validation
+- Benchmark Comparison Reports
+- Provider Performance Analysis
+- Cost Analysis
+- Governance Consistency Analysis
 
 ### v0.2.0 - Assessment Engine Architecture
 
 - CAB Copilot
 - Executive Summaries
 - Change Portfolio Analysis
-- Provider-Agnostic Architecture
 - Multi-LLM Support (Gemini, OpenAI, Claude)
 - Configurable Model Selection
 - LLM Fallback Strategies
-- Unified Assessment Framework
 - Assessment Engine Abstraction Layer
-	- Governance Assessment API Foundation
-	- Experimental Web Client Architecture (Puter.js Evaluation)
-
+- Provider Selection UI
 
 ### v0.3.0 - Agentic Governance
 

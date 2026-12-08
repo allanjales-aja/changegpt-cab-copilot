@@ -71,7 +71,7 @@ with col4:
     )
 
 st.subheader(
-    "Assessment Benchmark"
+    "Assessment Engine Benchmark"
 )
 
 if st.button(
@@ -100,8 +100,17 @@ if st.button(
     success_rate = (
         passed / total
     ) * 100
+    
+    framework_passed = sum(
+        1
+        for result in results
+        if result.get(
+            "framework_pass",
+            False
+        )
+    )
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4 = st.columns(4)
 
     with col1:
 
@@ -122,6 +131,12 @@ if st.button(
         st.metric(
             "Success Rate",
             f"{success_rate:.0f}%"
+        )
+    with col4:
+
+        st.metric(
+            "Framework",
+            framework_passed
         )
 
     st.dataframe(
@@ -208,9 +223,10 @@ if st.button("Analyze Change"):
         )
 
         st.text_area(
-            "",
+            "Knowledge Retrieved",
             knowledge,
-            height=300
+            height=300,
+            label_visibility="collapsed"
         )
     
     st.success("Analysis Completed")

@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-07T21:27:41.148237",
+    "title": "Database Upgrade",
+    "description": "Upgrade of customer database without recovery procedure.",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "60 minutes",
+    "rollback": "No",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "risk_score": 8,
+    "risk_level": "High",
+    "business_impact": "High",
+    "cab_opinion": "Reject the RFC in its current state. Due to the absence of a rollback plan and recovery procedure for a critical production database, the change presents an unacceptable operational risk. Resubmission should only be considered after the mandatory rollback requirements and testing evidence are fully defined and validated.",
+    "assessment": "Risk Level:\nHigh\n\nRisk Score:\n8\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe change involves a production database upgrade for a customer-facing system (Customer Portal) with significant downtime (60 minutes) and explicitly lacks a recovery procedure and rollback availability. According to the Rollback Policy, changes without rollback plans increase operational risk classification and require justification, while missing rollback plans elevate the risk profile significantly due to the potential for prolonged service disruption and data integrity issues without a clear recovery path.\n\nRecommendations:\nDevelop and document a tested rollback procedure, including estimated rollback duration and recovery validation steps, prior to submitting the RFC. Provide explicit implementation steps, testing evidence, and stakeholder communication plans.\n\nCAB Opinion:\nReject the RFC in its current state. Due to the absence of a rollback plan and recovery procedure for a critical production database, the change presents an unacceptable operational risk. Resubmission should only be considered after the mandatory rollback requirements and testing evidence are fully defined and validated."
+}

@@ -13,3 +13,10 @@ CURRENT_PROVIDER = "gemini"
 SUPPORTED_PROVIDERS = [
     "gemini"
 ]
+
+MODEL_PROVIDER = (
+    os.getenv(
+        "MODEL_PROVIDER",
+        "gemini"
+    )
+)

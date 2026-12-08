@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-07T22:41:45.191568",
+    "title": "Oracle Upgrade",
+    "description": "Oracle Upgrade",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "60 minutes",
+    "rollback": "No",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "risk_score": 10,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "The Change Advisory Board must reject this RFC in its current state due to the unacceptable risk profile of deploying a critical production upgrade without a rollback plan. Approval will only be considered once the missing technical safeguards, implementation details, and robust rollback procedures are formally incorporated into the change request.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n10\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe change involves a major production upgrade to a core database system underpinning the Customer Portal, resulting in 60 minutes of expected downtime. Crucially, the RFC indicates that no rollback plan is available (\"Rollback Available: No\"). According to the Production Change Policy, missing rollback plans increase the operational risk classification and require explicit justification. Furthermore, the policy states that critical changes require CAB review. The combination of high-impact production downtime, lack of testing evidence or implementation steps in the data provided, and the complete absence of a rollback procedure elevates this RFC to maximum risk.\n\nRecommendations:\n1. Halt the deployment until a comprehensive, tested rollback procedure—including estimated rollback duration and recovery validation steps—is fully defined and documented.\n2. Provide clear implementation steps, testing evidence, and an impact communication plan for stakeholders.\n3. Submit the RFC for Change Advisory Board (CAB) review prior to any production scheduling, as mandated for critical changes lacking rollback plans.\n\nCAB Opinion:\nThe Change Advisory Board must reject this RFC in its current state due to the unacceptable risk profile of deploying a critical production upgrade without a rollback plan. Approval will only be considered once the missing technical safeguards, implementation details, and robust rollback procedures are formally incorporated into the change request."
+}

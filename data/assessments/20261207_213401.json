@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-07T21:34:01.091459",
+    "title": "Database Upgrade",
+    "description": "Upgrade of customer database without recovery procedure.",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "60 minutes",
+    "rollback": "No",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "risk_score": 10,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "The Change Advisory Board must reject this RFC in its current state. Proceeding with a production database upgrade without a rollback plan or recovery procedure is an unacceptable operational risk that threatens the stability of the Customer Portal and violates core organizational change policies. Approval should only be considered after the inclusion of a fully validated rollback procedure and successful pre-production testing evidence.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n10\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe change involves upgrading the customer database in a production environment with zero downtime of 60 minutes and explicitly states that no rollback procedure is available. According to the Rollback Policy, production changes must include a tested rollback plan, and missing rollback plans increase operational risk classification and require justification. Operating in a production environment without a recovery mechanism for a critical core component (customer database) introduces severe operational and business continuity risks.\n\nRecommendations:\n1. Halt the change implementation until a comprehensive and tested rollback plan is defined, including estimated rollback duration and recovery validation steps.\n2. Provide formal justification if any constraints prevent a rollback plan, though this strongly violates the Rollback Policy.\n3. Ensure implementation steps, testing evidence, and stakeholder communication plans are fully documented.\n4. Submit the RFC for Change Advisory Board (CAB) review due to the critical nature of the change and lack of a rollback plan.\n\nCAB Opinion:\nThe Change Advisory Board must reject this RFC in its current state. Proceeding with a production database upgrade without a rollback plan or recovery procedure is an unacceptable operational risk that threatens the stability of the Customer Portal and violates core organizational change policies. Approval should only be considered after the inclusion of a fully validated rollback procedure and successful pre-production testing evidence."
+}

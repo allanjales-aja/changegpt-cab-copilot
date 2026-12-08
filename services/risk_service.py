@@ -10,8 +10,14 @@ from services.knowledge_service import (
 from prompts.assessment_framework import (
     ASSESSMENT_FRAMEWORK
 )
-from services.retrieval_service import (
-    retrieve_knowledge
+from services.semantic_retrieval_service import (
+    semantic_retrieve
+)
+from services.providers.provider_factory import (
+    get_provider
+)
+from services.prompt_service import (
+    build_assessment_prompt
 )
 
 def analyze_change(
@@ -22,34 +28,63 @@ def analyze_change(
     downtime,
     rollback
 ):
-    knowledge = retrieve_knowledge(
-    title,
-    description,
-    system,
-    environment,
-    downtime,
-    rollback
+    query = f"""
+    Title:
+    {title}
+    
+    Description:
+    {description}
+    
+    System:
+    {system}
+    
+    Environment:
+    {environment}
+    
+    Downtime:
+    {downtime}
+    
+    Rollback:
+    {rollback}
+    """
+
+    results = semantic_retrieve(
+        query,
+        top_k=3
     )
     
-    prompt = f"""
-    {ASSESSMENT_FRAMEWORK}
+    retrieved_documents = [
+    result["document"]
+    for _, result in results
+    ]
     
-    Knowledge Base
+    print(
+    f"\nRetrieved Documents: {retrieved_documents}"
+    )
     
-    {knowledge}
+    knowledge = "\n\n".join(
+        [
+            result["chunk"]
+            for _, result in results
+        ]
+    )
     
-    Assessment Request
-
-    {RISK_ANALYSIS_PROMPT.format(
+    prompt = build_assessment_prompt(
         title=title,
         description=description,
         system=system,
         environment=environment,
         downtime=downtime,
-        rollback=rollback
-    )}
-    """
+        rollback=rollback,
+        knowledge=knowledge
+    )
         
     print(prompt)
 
-    return generate_content(prompt)
+    provider = get_provider()
+    
+    response = provider.generate(
+        prompt
+    )
+    
+    return response
