@@ -1,0 +1,150 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <script src="https://js.puter.com/v2/"></script>
+  </head>
+  <body>
+    <div id="status"></div>
+    <button id="sign-in" hidden>Sign in to Puter</button>
+    <script>
+      let activeRequestId = null;
+      const status = document.getElementById("status");
+      const signInButton = document.getElementById("sign-in");
+
+      function sendMessage(type, data = {}) {
+        window.parent.postMessage(
+          {
+            isStreamlitMessage: true,
+            type,
+            ...data
+          },
+          "*"
+        );
+      }
+
+      function setFrameHeight(height) {
+        sendMessage("streamlit:setFrameHeight", { height });
+      }
+
+      function sendResult(value) {
+        sendMessage("streamlit:setComponentValue", {
+          value,
+          dataType: "json"
+        });
+      }
+
+      function reportAuthStatus() {
+        const signedIn = puter.auth.isSignedIn();
+        signInButton.hidden = signedIn;
+        status.textContent = signedIn
+          ? ""
+          : "Sign in to Puter to run browser-based AI.";
+        setFrameHeight(signedIn ? 0 : 56);
+        sendResult({
+          type: "auth",
+          signed_in: signedIn
+        });
+      }
+
+      function responseText(response) {
+        if (typeof response === "string") {
+          return response;
+        }
+
+        const content =
+          response?.message?.content ??
+          response?.text;
+
+        if (typeof content === "string") {
+          return content;
+        }
+
+        if (Array.isArray(content)) {
+          return content
+            .map((part) => part.text ?? "")
+            .join("");
+        }
+
+        throw new Error("Puter.js returned an unexpected response.");
+      }
+
+      signInButton.addEventListener("click", async () => {
+        signInButton.disabled = true;
+        status.textContent = "Waiting for Puter sign-in...";
+        setFrameHeight(56);
+        try {
+          await puter.auth.signIn();
+          reportAuthStatus();
+        } catch (error) {
+          status.textContent =
+            `Puter sign-in failed: ${error?.message || String(error)}`;
+          signInButton.disabled = false;
+        }
+      });
+
+      window.addEventListener("message", async (event) => {
+        if (event.data?.type !== "streamlit:render") {
+          return;
+        }
+
+        const {
+          action,
+          prompt,
+          model,
+          request_id: requestId
+        } = event.data.args;
+        if (!requestId || requestId === activeRequestId) {
+          return;
+        }
+
+        activeRequestId = requestId;
+
+        if (action === "auth") {
+          setFrameHeight(0);
+          try {
+            reportAuthStatus();
+          } catch (error) {
+            status.textContent =
+              `Puter authentication check failed: ${error?.message || String(error)}`;
+            setFrameHeight(56);
+          }
+          return;
+        }
+
+        status.textContent = "Generating with Puter.js...";
+        setFrameHeight(40);
+
+        try {
+          if (!puter.auth.isSignedIn()) {
+            throw new Error("Sign in to Puter before running this request.");
+          }
+
+          const response = await puter.ai.chat(prompt, {
+            model,
+            temperature: 0
+          });
+
+          status.textContent = "Completed.";
+          setFrameHeight(40);
+          sendResult({
+            text: responseText(response),
+            error: null
+          });
+        } catch (error) {
+          status.textContent = "Puter.js request failed.";
+          setFrameHeight(40);
+          sendResult({
+            text: null,
+            error: error?.message || String(error)
+          });
+        }
+      });
+
+      setFrameHeight(0);
+      sendMessage("streamlit:componentReady", {
+        apiVersion: 1
+      });
+    </script>
+  </body>
+</html>

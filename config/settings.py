@@ -6,7 +6,12 @@ load_dotenv()
 #print(os.getenv("GOOGLE_API_KEY"))
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
-MODEL_NAME = "gemini-3.5-flash-lite"
+GEMINI_MODEL_NAME = os.getenv(
+    "GEMINI_MODEL",
+    "gemini-3.5-flash-lite"
+)
+
+MODEL_NAME = GEMINI_MODEL_NAME
 
 PUTER_MODEL = os.getenv(
     "PUTER_MODEL",

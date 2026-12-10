@@ -2,7 +2,7 @@ from google import genai
 
 from config.settings import (
     GOOGLE_API_KEY,
-    MODEL_NAME
+    GEMINI_MODEL_NAME
 )
 
 client = genai.Client(
@@ -10,10 +10,19 @@ client = genai.Client(
 )
 
 
-def generate_content(prompt: str) -> str:
+def generate_content(
+    prompt: str,
+    model_name: str = None
+) -> str:
+
+    selected_model = (
+        model_name
+        if model_name is not None
+        else GEMINI_MODEL_NAME
+    )
 
     response = client.models.generate_content(
-        model=MODEL_NAME,
+        model=selected_model,
         contents=prompt
     )
 

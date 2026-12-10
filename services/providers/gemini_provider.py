@@ -13,9 +13,11 @@ class GeminiProvider(
 
     def generate(
         self,
-        prompt
+        prompt,
+        model_name=None
     ):
 
         return generate_content(
-            prompt
+            prompt,
+            model_name
         )

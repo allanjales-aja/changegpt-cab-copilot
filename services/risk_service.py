@@ -26,7 +26,9 @@ def analyze_change(
     system,
     environment,
     downtime,
-    rollback
+    rollback,
+    provider_name=None,
+    model_name=None
 ):
     prompt, knowledge = prepare_change_analysis(
         title,
@@ -37,10 +39,13 @@ def analyze_change(
         rollback
     )
 
-    provider = get_provider()
+    provider = get_provider(
+        provider_name
+    )
 
     return provider.generate(
-        prompt
+        prompt,
+        model_name
     )
 
 

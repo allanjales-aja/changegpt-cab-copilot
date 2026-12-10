@@ -9,8 +9,7 @@ from services.parser_service import (
     parse_assessment
 )
 from config.settings import (
-    CURRENT_PROVIDER,
-    MODEL_NAME
+    GEMINI_MODEL_NAME
 )
 
 
@@ -68,86 +67,51 @@ def execute_benchmark():
             scenario["system"],
             scenario["environment"],
             scenario["downtime"],
-            scenario["rollback"]
+            scenario["rollback"],
+            provider_name="gemini",
+            model_name=GEMINI_MODEL_NAME
         )
 
-        parsed = parse_assessment(
-            assessment
-        )
-
-        obtained_score = parsed.get(
-            "risk_score"
-        )
-
-        obtained_level = parsed.get(
-            "risk_level"
-        )
-
-        expected_level = scenario[
-            "expected_risk_level"
-        ]
-
-        expected_min = scenario[
-            "expected_score_min"
-        ]
-
-        expected_max = scenario[
-            "expected_score_max"
-        ]
-
-        score_pass = False
-
-        if obtained_score is not None:
-
-            score_pass = (
-                expected_min
-                <= obtained_score
-                <= expected_max
-            )
-
-        level_pass = (
-            obtained_level
-            == expected_level
-        )
-        
-        benchmark_pass = (
-            level_pass
-            and score_pass
-        )
-        
         benchmark_results.append(
-        {
-        "scenario":
-            scenario["scenario_name"],
-
-        "provider":
-            CURRENT_PROVIDER,
-
-        "model":
-            MODEL_NAME,
-
-        "expected_level":
-            expected_level,
-
-        "obtained_level":
-            obtained_level,
-
-        "expected_score_range":
-            f"{expected_min}-{expected_max}",
-
-        "obtained_score":
-            obtained_score,
-
-        "level_pass":
-            level_pass,
-
-        "score_pass":
-            score_pass,
-
-        "benchmark_pass":
-            benchmark_pass
-        }
+            evaluate_scenario(
+                scenario,
+                assessment,
+                provider="gemini",
+                model=GEMINI_MODEL_NAME
+            )
         )
 
 
     return benchmark_results
+
+
+def evaluate_scenario(
+    scenario,
+    assessment,
+    provider,
+    model
+):
+    parsed = parse_assessment(assessment)
+    obtained_score = parsed.get("risk_score")
+    obtained_level = parsed.get("risk_level")
+    expected_level = scenario["expected_risk_level"]
+    expected_min = scenario["expected_score_min"]
+    expected_max = scenario["expected_score_max"]
+    score_pass = (
+        obtained_score is not None
+        and expected_min <= obtained_score <= expected_max
+    )
+    level_pass = obtained_level == expected_level
+
+    return {
+        "scenario": scenario["scenario_name"],
+        "provider": provider,
+        "model": model,
+        "expected_level": expected_level,
+        "obtained_level": obtained_level,
+        "expected_score_range": f"{expected_min}-{expected_max}",
+        "obtained_score": obtained_score,
+        "level_pass": level_pass,
+        "score_pass": score_pass,
+        "benchmark_pass": level_pass and score_pass
+    }

@@ -9,13 +9,19 @@ from config.settings import (
 )
 
 
-def get_provider():
+def get_provider(provider_name=None):
 
-    if MODEL_PROVIDER == "gemini":
+    selected_provider = (
+        provider_name
+        if provider_name is not None
+        else MODEL_PROVIDER
+    )
+
+    if selected_provider == "gemini":
 
         return GeminiProvider()
 
-    if MODEL_PROVIDER == "puter":
+    if selected_provider == "puter":
 
         raise RuntimeError(
             "Puter.js is browser-side. Use the Streamlit Puter.js component "
