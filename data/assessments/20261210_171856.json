@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-10T17:18:56.006459",
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c",
+    "system": " Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "puter",
+    "model": "meta/muse-ember-1.1:free",
+    "risk_score": 5,
+    "risk_level": "Medium",
+    "business_impact": "High",
+    "cab_opinion": "This change is Medium risk (5) and does not meet the Critical threshold requiring CAB review, but CAB approval should be conditional pending rollback justification and a tested recovery plan.",
+    "assessment": "Risk Level:\nMedium\n\nRisk Score:\n5\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nProduction environment scores 3 and Rollback Not Available scores 2, for a total Risk Score of 5 (Medium). Per the Rollback Policy, production changes must include a tested rollback plan, and a missing rollback plan requires justification and increases operational risk classification. This is an Oracle 19c to 21c upgrade affecting the Customer Portal in Production with 30-90 minutes downtime and no rollback available.\n\nRecommendations:\nProvide a tested rollback plan or a documented justification for its absence before implementation, complete a full backup and restore test, validate the upgrade in UAT, confirm the maintenance window and customer communication for the 30-90 minutes downtime, and submit for CAB review due to production impact and lack of rollback.\n\nCAB Opinion:\nThis change is Medium risk (5) and does not meet the Critical threshold requiring CAB review, but CAB approval should be conditional pending rollback justification and a tested recovery plan."
+}

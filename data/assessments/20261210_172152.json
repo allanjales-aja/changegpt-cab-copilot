@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-10T17:21:52.842576",
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c",
+    "system": " Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "puter",
+    "model": "reflection/beam-1.0-501b-a23b",
+    "risk_score": 5,
+    "risk_level": "Medium",
+    "business_impact": "High",
+    "cab_opinion": "CAB review is required before implementation due to the production impact, customer-facing system, downtime, and absence of a tested rollback plan.",
+    "assessment": "Risk Level:\nMedium\n\nRisk Score:\n5\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nProduction environment risk is 3 and rollback is not available, adding 2, for a total risk score of 5. The change affects the Customer Portal with 30-90 minutes of downtime and lacks a tested rollback plan, which requires justification and increases operational risk.\n\nRecommendations:\nObtain and test a rollback plan, validate backups and recovery procedures, schedule the change in a controlled maintenance window, complete pre-change testing, and document justification for the missing rollback plan.\n\nCAB Opinion:\nCAB review is required before implementation due to the production impact, customer-facing system, downtime, and absence of a tested rollback plan."
+}

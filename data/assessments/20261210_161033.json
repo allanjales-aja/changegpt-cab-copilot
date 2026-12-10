@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-10T16:10:33.769689",
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "puter",
+    "model": "minimax/minimax-m3.1-flash",
+    "risk_score": 5,
+    "risk_level": "Medium",
+    "business_impact": "High",
+    "cab_opinion": "CAB review and approval are required before implementation because this is a high-impact production database upgrade without an available rollback plan.",
+    "assessment": "Risk Level:\nMedium\n\nRisk Score:\n5\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe production environment scores 3 and rollback is unavailable, scoring 2, for a total risk score of 5 (Medium). The upgrade affects a production customer portal with 30–90 minutes of downtime, creating a high business impact. The absence of a tested rollback plan increases operational risk and requires explicit justification.\n\nRecommendations:\nDevelop and test a rollback plan covering database restoration, configuration reversal, data validation, and recovery-time objectives. If rollback is genuinely unavailable, document and formally justify the reason, confirm current tested backups, conduct an upgrade rehearsal in a production-like environment, validate application compatibility, define monitoring and abort criteria, and communicate the downtime and contingency procedures.\n\nCAB Opinion:\nCAB review and approval are required before implementation because this is a high-impact production database upgrade without an available rollback plan."
+}

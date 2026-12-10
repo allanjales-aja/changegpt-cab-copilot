@@ -116,14 +116,24 @@
         setFrameHeight(40);
 
         try {
+          if (typeof prompt !== "string" || prompt.trim().length === 0) {
+            throw new Error("Puter request prompt must be non-empty text.");
+          }
+          if (typeof model !== "string" || model.trim().length === 0) {
+            throw new Error("Puter request model ID is missing.");
+          }
           if (!puter.auth.isSignedIn()) {
             throw new Error("Sign in to Puter before running this request.");
           }
 
-          const response = await puter.ai.chat(prompt, {
-            model,
-            temperature: 0
-          });
+          const response = await puter.ai.chat(
+            String(prompt),
+            false,
+            {
+              model,
+              temperature: 0
+            }
+          );
 
           status.textContent = "Completed.";
           setFrameHeight(40);

@@ -15,6 +15,12 @@ def render_puter_component(
     request_id: str,
     action: str = "chat"
 ):
+    if action != "auth":
+        if not isinstance(prompt, str) or not prompt.strip():
+            raise ValueError("Puter requests require a non-empty text prompt.")
+        if not isinstance(model, str) or not model.strip():
+            raise ValueError("Puter requests require a model ID.")
+
     return _puter_component(
         action=action,
         prompt=prompt,

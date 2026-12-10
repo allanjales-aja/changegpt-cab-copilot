@@ -1,15 +1,8 @@
 import json
 import os
 
-from services.risk_service import (
-    analyze_change
-)
-
 from services.parser_service import (
     parse_assessment
-)
-from config.settings import (
-    GEMINI_MODEL_NAME
 )
 
 
@@ -51,38 +44,6 @@ def load_scenarios():
                 )
 
     return scenarios
-
-
-def execute_benchmark():
-
-    benchmark_results = []
-
-    scenarios = load_scenarios()
-
-    for scenario in scenarios:
-
-        assessment = analyze_change(
-            scenario["title"],
-            scenario["description"],
-            scenario["system"],
-            scenario["environment"],
-            scenario["downtime"],
-            scenario["rollback"],
-            provider_name="gemini",
-            model_name=GEMINI_MODEL_NAME
-        )
-
-        benchmark_results.append(
-            evaluate_scenario(
-                scenario,
-                assessment,
-                provider="gemini",
-                model=GEMINI_MODEL_NAME
-            )
-        )
-
-
-    return benchmark_results
 
 
 def evaluate_scenario(

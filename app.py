@@ -1,9 +1,6 @@
 import streamlit as st
 import uuid
 
-from services.risk_service import (
-    analyze_change
-)
 from services.history_service import (
     save_assessment
 )
@@ -12,16 +9,12 @@ from services.parser_service import (
 )
 from datetime import datetime
 from config.settings import (
-    CURRENT_PROVIDER,
-    MODEL_NAME,
-    MODEL_PROVIDER,
-    PUTER_MODEL
+    CURRENT_PROVIDER
 )
 from services.history_analysis_service import (
     calculate_metrics
 )
 from services.benchmark_service import (
-    execute_benchmark,
     evaluate_scenario,
     load_scenarios
 )
@@ -31,14 +24,15 @@ from services.benchmark_history_service import (
 from services.framework_validation_service import (
     validate_framework
 )
-from services.retrieval_service import (
-    retrieve_knowledge
-)
 from services.risk_service import (
     prepare_change_analysis
 )
 from services.puter_component_service import (
     render_puter_component
+)
+from services.puter_model_catalog import (
+    PUTER_MODEL_LABELS,
+    choose_random_puter_model
 )
 
 st.set_page_config(
@@ -81,59 +75,57 @@ with col4:
         metrics["production"]
     )
 
-if MODEL_PROVIDER == "puter":
-    auth_result = render_puter_component(
-        "",
-        "",
-        "puter-auth-check",
-        action="auth"
+if st.session_state.get("puter_selected_model") not in PUTER_MODEL_LABELS:
+    st.session_state["puter_selected_model"] = choose_random_puter_model()
+
+active_model = st.session_state["puter_selected_model"]
+
+auth_result = render_puter_component(
+    "",
+    "",
+    "puter-auth-check",
+    action="auth"
+)
+if isinstance(auth_result, dict):
+    st.session_state["puter_signed_in"] = auth_result.get(
+        "signed_in",
+        False
     )
-    if isinstance(auth_result, dict):
-        st.session_state["puter_signed_in"] = auth_result.get(
-            "signed_in",
-            False
-        )
 
 st.subheader(
     "Assessment Engine Benchmark"
 )
 
-if MODEL_PROVIDER == "puter":
-    st.caption(
-        "Puter.js generates benchmark responses in the browser; "
-        "knowledge retrieval still uses the configured Gemini embeddings."
-    )
+st.caption(
+    f"Model: {PUTER_MODEL_LABELS[active_model]} ({active_model}). "
+    "Randomly selected once per session and reused for assessments and benchmarks; "
+    "knowledge retrieval uses Gemini embeddings."
+)
 
 if st.button(
     "Run Benchmark",
     disabled=st.session_state.get("puter_benchmark_running", False)
 ):
-    if MODEL_PROVIDER == "puter":
-        if not st.session_state.get("puter_signed_in", False):
-            st.warning("Sign in to Puter.js before running the benchmark.")
-        else:
-            scenarios = load_scenarios()
-            if not scenarios:
-                st.warning("No benchmark scenarios were found.")
-            else:
-                st.session_state["puter_benchmark_scenarios"] = scenarios
-                st.session_state["puter_benchmark_results"] = []
-                st.session_state["puter_benchmark_index"] = 0
-                st.session_state["puter_benchmark_prompt"] = None
-                st.session_state["puter_benchmark_request_id"] = uuid.uuid4().hex
-                st.session_state["puter_benchmark_running"] = True
-                st.session_state["puter_benchmark_error"] = None
-                st.session_state.pop("benchmark_results", None)
-                st.rerun()
+    if not st.session_state.get("puter_signed_in", False):
+        st.warning("Sign in to Puter.js before running the benchmark.")
     else:
-        with st.spinner("Running benchmark..."):
-            results = execute_benchmark()
-            save_benchmark_results(results)
-        st.session_state["benchmark_results"] = results
+        scenarios = load_scenarios()
+        if not scenarios:
+            st.warning("No benchmark scenarios were found.")
+        else:
+            st.session_state["puter_benchmark_scenarios"] = scenarios
+            st.session_state["puter_benchmark_results"] = []
+            st.session_state["puter_benchmark_index"] = 0
+            st.session_state["puter_benchmark_prompt"] = None
+            st.session_state["puter_benchmark_request_id"] = uuid.uuid4().hex
+            st.session_state["puter_benchmark_model"] = active_model
+            st.session_state["puter_benchmark_running"] = True
+            st.session_state["puter_benchmark_error"] = None
+            st.session_state.pop("benchmark_results", None)
+            st.rerun()
 
 if (
-    MODEL_PROVIDER == "puter"
-    and st.session_state.get("puter_benchmark_running", False)
+    st.session_state.get("puter_benchmark_running", False)
 ):
     scenarios = st.session_state["puter_benchmark_scenarios"]
     index = st.session_state["puter_benchmark_index"]
@@ -157,7 +149,7 @@ if (
     )
     benchmark_response = render_puter_component(
         st.session_state["puter_benchmark_prompt"],
-        PUTER_MODEL,
+        st.session_state["puter_benchmark_model"],
         st.session_state["puter_benchmark_request_id"]
     )
 
@@ -171,7 +163,7 @@ if (
                     scenario,
                     benchmark_response["text"],
                     provider="puter",
-                    model=PUTER_MODEL
+                    model=st.session_state["puter_benchmark_model"]
                 )
             )
             st.session_state["puter_benchmark_index"] = index + 1
@@ -224,14 +216,14 @@ if results_to_display:
 st.subheader("RFC Assessment")
 
 st.caption(
-    f"Provider: {CURRENT_PROVIDER} | Model: {MODEL_NAME}"
+    f"Provider: {CURRENT_PROVIDER} | Model: "
+    f"{PUTER_MODEL_LABELS[active_model]} ({active_model})"
 )
 
-if MODEL_PROVIDER == "puter":
-    st.info(
-        "Puter.js runs in your browser. The AI request will use your "
-        "Puter account and usage allowance."
-    )
+st.info(
+    "Puter.js runs in your browser. The AI request will use your "
+    "Puter account and usage allowance."
+)
 
 title = st.text_input("Change Title")
 
@@ -258,7 +250,7 @@ rollback = st.selectbox(
     ["Yes", "No"]
 )
 
-def display_assessment(result, title, description, system, environment, downtime, rollback, knowledge):
+def display_assessment(result, title, description, system, environment, downtime, rollback, knowledge, model):
     with st.expander(
         "Knowledge Retrieved"
     ):
@@ -305,7 +297,7 @@ def display_assessment(result, title, description, system, environment, downtime
         "downtime": downtime,
         "rollback": rollback,
         "provider": CURRENT_PROVIDER,
-        "model": MODEL_NAME,
+        "model": model,
         "risk_score": parsed["risk_score"],
         "risk_level": parsed["risk_level"],
         "business_impact": parsed["business_impact"],
@@ -340,57 +332,27 @@ if st.button("Analyze Change"):
 
         st.stop()
 
-    if MODEL_PROVIDER == "puter":
-        prompt, knowledge = prepare_change_analysis(
-            title,
-            description,
-            system,
-            environment,
-            downtime,
-            rollback
-        )
-        st.session_state["puter_prompt"] = prompt
-        st.session_state["puter_knowledge"] = knowledge
-        st.session_state["puter_request_id"] = uuid.uuid4().hex
-        st.session_state["puter_assessment_pending"] = True
-        st.rerun()
-    else:
-        with st.spinner("Analyzing change..."):
-            result = analyze_change(
-                title,
-                description,
-                system,
-                environment,
-                downtime,
-                rollback
-            )
-
-        knowledge = retrieve_knowledge(
-            title,
-            description,
-            system,
-            environment,
-            downtime,
-            rollback
-        )
-        display_assessment(
-            result,
-            title,
-            description,
-            system,
-            environment,
-            downtime,
-            rollback,
-            knowledge
-        )
+    prompt, knowledge = prepare_change_analysis(
+        title,
+        description,
+        system,
+        environment,
+        downtime,
+        rollback
+    )
+    st.session_state["puter_prompt"] = prompt
+    st.session_state["puter_knowledge"] = knowledge
+    st.session_state["puter_assessment_model"] = active_model
+    st.session_state["puter_request_id"] = uuid.uuid4().hex
+    st.session_state["puter_assessment_pending"] = True
+    st.rerun()
 
 if (
-    MODEL_PROVIDER == "puter"
-    and st.session_state.get("puter_assessment_pending", False)
+    st.session_state.get("puter_assessment_pending", False)
 ):
     puter_result = render_puter_component(
         st.session_state["puter_prompt"],
-        PUTER_MODEL,
+        st.session_state["puter_assessment_model"],
         st.session_state["puter_request_id"]
     )
 
@@ -410,5 +372,6 @@ if (
                 environment,
                 downtime,
                 rollback,
-                st.session_state["puter_knowledge"]
+                st.session_state["puter_knowledge"],
+                st.session_state["puter_assessment_model"]
             )
