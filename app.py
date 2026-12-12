@@ -8,9 +8,6 @@ from services.parser_service import (
     parse_assessment
 )
 from datetime import datetime
-from config.settings import (
-    CURRENT_PROVIDER
-)
 from services.history_analysis_service import (
     calculate_metrics
 )
@@ -33,6 +30,12 @@ from services.puter_component_service import (
 from services.puter_model_catalog import (
     PUTER_MODEL_LABELS,
     choose_random_puter_model
+)
+from services.ollama_service import (
+    OllamaError,
+    choose_random_ollama_model,
+    generate_ollama_content,
+    list_ollama_models
 )
 
 st.set_page_config(
@@ -75,57 +78,154 @@ with col4:
         metrics["production"]
     )
 
-if st.session_state.get("puter_selected_model") not in PUTER_MODEL_LABELS:
-    st.session_state["puter_selected_model"] = choose_random_puter_model()
+st.subheader("Model Connection")
 
-active_model = st.session_state["puter_selected_model"]
-
-auth_result = render_puter_component(
-    "",
-    "",
-    "puter-auth-check",
-    action="auth"
+connection = st.selectbox(
+    "Connect through",
+    ["PuterJS", "Ollama"],
+    disabled=(
+        st.session_state.get("puter_benchmark_running", False)
+        or st.session_state.get("puter_assessment_pending", False)
+    ),
+    key="model_connection"
 )
-if isinstance(auth_result, dict):
-    st.session_state["puter_signed_in"] = auth_result.get(
-        "signed_in",
-        False
+connection_id = "puter" if connection == "PuterJS" else "ollama"
+
+if st.session_state.get("active_model_connection") != connection:
+    st.session_state["active_model_connection"] = connection
+    st.session_state.pop("active_model", None)
+    if connection == "Ollama":
+        st.session_state.pop("ollama_models", None)
+
+active_model = None
+if connection == "PuterJS":
+    if st.session_state.get("active_model") not in PUTER_MODEL_LABELS:
+        st.session_state["active_model"] = choose_random_puter_model()
+    active_model = st.session_state["active_model"]
+
+    auth_result = render_puter_component(
+        "",
+        "",
+        "puter-auth-check",
+        action="auth"
     )
+    if isinstance(auth_result, dict):
+        st.session_state["puter_signed_in"] = auth_result.get(
+            "signed_in",
+            False
+        )
+else:
+    refresh_ollama_models = st.button(
+        "Refresh local Ollama models",
+        disabled=st.session_state.get("puter_benchmark_running", False)
+    )
+    if refresh_ollama_models or "ollama_models" not in st.session_state:
+        try:
+            st.session_state["ollama_models"] = list_ollama_models()
+            st.session_state.pop("ollama_model_error", None)
+        except OllamaError as error:
+            st.session_state["ollama_models"] = []
+            st.session_state["ollama_model_error"] = str(error)
+
+    ollama_models = st.session_state["ollama_models"]
+    if ollama_models:
+        if st.session_state.get("active_model") not in ollama_models:
+            st.session_state["active_model"] = choose_random_ollama_model(
+                ollama_models
+            )
+        active_model = st.session_state["active_model"]
+    else:
+        st.error(
+            st.session_state.get(
+                "ollama_model_error",
+                "No local Ollama models are available."
+            )
+        )
 
 st.subheader(
     "Assessment Engine Benchmark"
 )
 
-st.caption(
-    f"Model: {PUTER_MODEL_LABELS[active_model]} ({active_model}). "
-    "Randomly selected once per session and reused for assessments and benchmarks; "
-    "knowledge retrieval uses Gemini embeddings."
-)
+if active_model:
+    model_label = (
+        f"{PUTER_MODEL_LABELS[active_model]} ({active_model})"
+        if connection == "PuterJS"
+        else active_model
+    )
+    st.caption(
+        f"Connection: {connection} | Model: {model_label}. "
+        "Randomly selected once per session and reused for assessments and benchmarks; "
+        "knowledge retrieval uses Gemini embeddings."
+    )
 
 if st.button(
     "Run Benchmark",
-    disabled=st.session_state.get("puter_benchmark_running", False)
+    disabled=(
+        active_model is None
+        or st.session_state.get("puter_benchmark_running", False)
+    )
 ):
-    if not st.session_state.get("puter_signed_in", False):
+    if connection == "PuterJS" and not st.session_state.get(
+        "puter_signed_in",
+        False
+    ):
         st.warning("Sign in to Puter.js before running the benchmark.")
     else:
         scenarios = load_scenarios()
         if not scenarios:
             st.warning("No benchmark scenarios were found.")
         else:
-            st.session_state["puter_benchmark_scenarios"] = scenarios
-            st.session_state["puter_benchmark_results"] = []
-            st.session_state["puter_benchmark_index"] = 0
-            st.session_state["puter_benchmark_prompt"] = None
-            st.session_state["puter_benchmark_request_id"] = uuid.uuid4().hex
-            st.session_state["puter_benchmark_model"] = active_model
-            st.session_state["puter_benchmark_running"] = True
-            st.session_state["puter_benchmark_error"] = None
             st.session_state.pop("benchmark_results", None)
-            st.rerun()
+            if connection == "Ollama":
+                results = []
+                try:
+                    with st.spinner(
+                        f"Running benchmark with local Ollama model {active_model}..."
+                    ):
+                        progress = st.progress(0)
+                        for index, scenario in enumerate(scenarios):
+                            prompt, _ = prepare_change_analysis(
+                                scenario["title"],
+                                scenario["description"],
+                                scenario["system"],
+                                scenario["environment"],
+                                scenario["downtime"],
+                                scenario["rollback"]
+                            )
+                            assessment = generate_ollama_content(
+                                prompt,
+                                active_model
+                            )
+                            results.append(
+                                evaluate_scenario(
+                                    scenario,
+                                    assessment,
+                                    provider="ollama",
+                                    model=active_model
+                                )
+                            )
+                            progress.progress(
+                                (index + 1) / len(scenarios)
+                            )
+                    save_benchmark_results(results)
+                    st.session_state["benchmark_results"] = results
+                    st.rerun()
+                except OllamaError as error:
+                    st.error(f"Ollama benchmark failed: {error}")
+            else:
+                st.session_state["puter_benchmark_scenarios"] = scenarios
+                st.session_state["puter_benchmark_results"] = []
+                st.session_state["puter_benchmark_index"] = 0
+                st.session_state["puter_benchmark_prompt"] = None
+                st.session_state["puter_benchmark_request_id"] = uuid.uuid4().hex
+                st.session_state["puter_benchmark_model"] = active_model
+                st.session_state["puter_benchmark_running"] = True
+                st.session_state["puter_benchmark_error"] = None
+                st.rerun()
 
 if (
-    st.session_state.get("puter_benchmark_running", False)
+    connection == "PuterJS"
+    and st.session_state.get("puter_benchmark_running", False)
 ):
     scenarios = st.session_state["puter_benchmark_scenarios"]
     index = st.session_state["puter_benchmark_index"]
@@ -215,15 +315,21 @@ if results_to_display:
 
 st.subheader("RFC Assessment")
 
-st.caption(
-    f"Provider: {CURRENT_PROVIDER} | Model: "
-    f"{PUTER_MODEL_LABELS[active_model]} ({active_model})"
-)
+if active_model:
+    model_label = (
+        f"{PUTER_MODEL_LABELS[active_model]} ({active_model})"
+        if connection == "PuterJS"
+        else active_model
+    )
+    st.caption(f"Connection: {connection} | Model: {model_label}")
 
-st.info(
-    "Puter.js runs in your browser. The AI request will use your "
-    "Puter account and usage allowance."
-)
+if connection == "PuterJS":
+    st.info(
+        "Puter.js runs in your browser. The AI request will use your "
+        "Puter account and usage allowance."
+    )
+else:
+    st.info("Ollama runs locally at the Ollama service on this machine.")
 
 title = st.text_input("Change Title")
 
@@ -250,7 +356,18 @@ rollback = st.selectbox(
     ["Yes", "No"]
 )
 
-def display_assessment(result, title, description, system, environment, downtime, rollback, knowledge, model):
+def display_assessment(
+    result,
+    title,
+    description,
+    system,
+    environment,
+    downtime,
+    rollback,
+    knowledge,
+    model,
+    provider
+):
     with st.expander(
         "Knowledge Retrieved"
     ):
@@ -296,7 +413,7 @@ def display_assessment(result, title, description, system, environment, downtime
         "environment": environment,
         "downtime": downtime,
         "rollback": rollback,
-        "provider": CURRENT_PROVIDER,
+        "provider": provider,
         "model": model,
         "risk_score": parsed["risk_score"],
         "risk_level": parsed["risk_level"],
@@ -310,7 +427,10 @@ def display_assessment(result, title, description, system, environment, downtime
     st.info("Assessment saved successfully.")
 
 
-if st.button("Analyze Change"):
+if st.button(
+    "Analyze Change",
+    disabled=active_model is None
+):
 
     errors = []
 
@@ -340,15 +460,38 @@ if st.button("Analyze Change"):
         downtime,
         rollback
     )
-    st.session_state["puter_prompt"] = prompt
-    st.session_state["puter_knowledge"] = knowledge
-    st.session_state["puter_assessment_model"] = active_model
-    st.session_state["puter_request_id"] = uuid.uuid4().hex
-    st.session_state["puter_assessment_pending"] = True
-    st.rerun()
+    if connection == "Ollama":
+        try:
+            with st.spinner(f"Analyzing locally with Ollama ({active_model})..."):
+                result = generate_ollama_content(
+                    prompt,
+                    active_model
+                )
+            display_assessment(
+                result,
+                title,
+                description,
+                system,
+                environment,
+                downtime,
+                rollback,
+                knowledge,
+                active_model,
+                connection_id
+            )
+        except OllamaError as error:
+            st.error(f"Ollama assessment failed: {error}")
+    else:
+        st.session_state["puter_prompt"] = prompt
+        st.session_state["puter_knowledge"] = knowledge
+        st.session_state["puter_assessment_model"] = active_model
+        st.session_state["puter_request_id"] = uuid.uuid4().hex
+        st.session_state["puter_assessment_pending"] = True
+        st.rerun()
 
 if (
-    st.session_state.get("puter_assessment_pending", False)
+    connection == "PuterJS"
+    and st.session_state.get("puter_assessment_pending", False)
 ):
     puter_result = render_puter_component(
         st.session_state["puter_prompt"],
@@ -373,5 +516,6 @@ if (
                 downtime,
                 rollback,
                 st.session_state["puter_knowledge"],
-                st.session_state["puter_assessment_model"]
+                st.session_state["puter_assessment_model"],
+                connection_id
             )
