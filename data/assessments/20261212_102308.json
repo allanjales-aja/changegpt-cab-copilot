@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-12T10:23:08.719707",
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "ollama",
+    "model": "gemma3:4b",
+    "risk_score": 10,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "Not Available (as this is an assessment)",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n10\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe upgrade of Oracle 19c to 21c on the Customer Portal to Production environment with 30-90 minutes of downtime represents a significant change. Critically, there is no rollback plan available. This immediately elevates the risk to Critical. The potential impact of an unsuccessful upgrade is high, potentially disrupting a key customer-facing system. The lack of a rollback plan significantly increases operational risk.\n\nRecommendations:\n1. Immediately develop and test a comprehensive rollback plan. This must include detailed steps for reverting to the previous Oracle 19c version.\n2. Schedule a CAB review to formally approve the upgrade and the rollback plan.\n3. Conduct thorough testing in QA and UAT environments before deploying to Production.\n4. Implement robust monitoring during and after the upgrade to quickly identify and address any issues.\n\nCAB Opinion:\nNot Available (as this is an assessment)"
+}
