@@ -37,6 +37,24 @@ from services.ollama_service import (
     generate_ollama_content,
     list_ollama_models
 )
+from services.groq_model_catalog import (
+    GROQ_MODEL_LABELS,
+    choose_random_groq_model
+)
+from services.groq_service import (
+    GroqError,
+    generate_groq_content,
+    is_groq_api_key_configured
+)
+from services.gemini_model_catalog import (
+    GEMINI_MODEL_LABELS,
+    choose_random_gemini_model
+)
+from services.gemini_service import (
+    GeminiError,
+    generate_gemini_content,
+    is_gemini_api_key_configured
+)
 
 st.set_page_config(
     page_title="ChangeGPT CAB Copilot",
@@ -82,14 +100,19 @@ st.subheader("Model Connection")
 
 connection = st.selectbox(
     "Connect through",
-    ["PuterJS", "Ollama"],
+    ["Gemini", "Groq", "Ollama", "Puter"],
     disabled=(
         st.session_state.get("puter_benchmark_running", False)
         or st.session_state.get("puter_assessment_pending", False)
     ),
     key="model_connection"
 )
-connection_id = "puter" if connection == "PuterJS" else "ollama"
+connection_id = {
+    "Puter": "puter",
+    "Ollama": "ollama",
+    "Groq": "groq",
+    "Gemini": "gemini"
+}[connection]
 
 if st.session_state.get("active_model_connection") != connection:
     st.session_state["active_model_connection"] = connection
@@ -98,7 +121,7 @@ if st.session_state.get("active_model_connection") != connection:
         st.session_state.pop("ollama_models", None)
 
 active_model = None
-if connection == "PuterJS":
+if connection == "Puter":
     if st.session_state.get("active_model") not in PUTER_MODEL_LABELS:
         st.session_state["active_model"] = choose_random_puter_model()
     active_model = st.session_state["active_model"]
@@ -114,7 +137,7 @@ if connection == "PuterJS":
             "signed_in",
             False
         )
-else:
+elif connection == "Ollama":
     refresh_ollama_models = st.button(
         "Refresh local Ollama models",
         disabled=st.session_state.get("puter_benchmark_running", False)
@@ -141,6 +164,24 @@ else:
                 "No local Ollama models are available."
             )
         )
+elif connection == "Groq":
+    if not is_groq_api_key_configured():
+        st.error(
+            "Set GROQ_API_KEY in your environment or .env file to use Groq."
+        )
+    else:
+        if st.session_state.get("active_model") not in GROQ_MODEL_LABELS:
+            st.session_state["active_model"] = choose_random_groq_model()
+        active_model = st.session_state["active_model"]
+else:
+    if not is_gemini_api_key_configured():
+        st.error(
+            "Set GOOGLE_API_KEY in your environment or .env file to use Gemini."
+        )
+    else:
+        if st.session_state.get("active_model") not in GEMINI_MODEL_LABELS:
+            st.session_state["active_model"] = choose_random_gemini_model()
+        active_model = st.session_state["active_model"]
 
 st.subheader(
     "Assessment Engine Benchmark"
@@ -149,8 +190,16 @@ st.subheader(
 if active_model:
     model_label = (
         f"{PUTER_MODEL_LABELS[active_model]} ({active_model})"
-        if connection == "PuterJS"
-        else active_model
+        if connection == "Puter"
+        else (
+            f"{GROQ_MODEL_LABELS[active_model]} ({active_model})"
+            if connection == "Groq"
+            else (
+                f"{GEMINI_MODEL_LABELS[active_model]} ({active_model})"
+                if connection == "Gemini"
+                else active_model
+            )
+        )
     )
     st.caption(
         f"Connection: {connection} | Model: {model_label}. "
@@ -165,7 +214,7 @@ if st.button(
         or st.session_state.get("puter_benchmark_running", False)
     )
 ):
-    if connection == "PuterJS" and not st.session_state.get(
+    if connection == "Puter" and not st.session_state.get(
         "puter_signed_in",
         False
     ):
@@ -176,11 +225,16 @@ if st.button(
             st.warning("No benchmark scenarios were found.")
         else:
             st.session_state.pop("benchmark_results", None)
-            if connection == "Ollama":
+            if connection in ("Ollama", "Groq", "Gemini"):
                 results = []
+                generate_content = {
+                    "Ollama": generate_ollama_content,
+                    "Groq": generate_groq_content,
+                    "Gemini": generate_gemini_content
+                }[connection]
                 try:
                     with st.spinner(
-                        f"Running benchmark with local Ollama model {active_model}..."
+                        f"Running benchmark with {connection} model {active_model}..."
                     ):
                         progress = st.progress(0)
                         for index, scenario in enumerate(scenarios):
@@ -192,7 +246,7 @@ if st.button(
                                 scenario["downtime"],
                                 scenario["rollback"]
                             )
-                            assessment = generate_ollama_content(
+                            assessment = generate_content(
                                 prompt,
                                 active_model
                             )
@@ -200,7 +254,7 @@ if st.button(
                                 evaluate_scenario(
                                     scenario,
                                     assessment,
-                                    provider="ollama",
+                                    provider=connection_id,
                                     model=active_model
                                 )
                             )
@@ -210,8 +264,8 @@ if st.button(
                     save_benchmark_results(results)
                     st.session_state["benchmark_results"] = results
                     st.rerun()
-                except OllamaError as error:
-                    st.error(f"Ollama benchmark failed: {error}")
+                except (OllamaError, GroqError, GeminiError) as error:
+                    st.error(f"{connection} benchmark failed: {error}")
             else:
                 st.session_state["puter_benchmark_scenarios"] = scenarios
                 st.session_state["puter_benchmark_results"] = []
@@ -224,7 +278,7 @@ if st.button(
                 st.rerun()
 
 if (
-    connection == "PuterJS"
+    connection == "Puter"
     and st.session_state.get("puter_benchmark_running", False)
 ):
     scenarios = st.session_state["puter_benchmark_scenarios"]
@@ -318,16 +372,28 @@ st.subheader("RFC Assessment")
 if active_model:
     model_label = (
         f"{PUTER_MODEL_LABELS[active_model]} ({active_model})"
-        if connection == "PuterJS"
-        else active_model
+        if connection == "Puter"
+        else (
+            f"{GROQ_MODEL_LABELS[active_model]} ({active_model})"
+            if connection == "Groq"
+            else (
+                f"{GEMINI_MODEL_LABELS[active_model]} ({active_model})"
+                if connection == "Gemini"
+                else active_model
+            )
+        )
     )
     st.caption(f"Connection: {connection} | Model: {model_label}")
 
-if connection == "PuterJS":
+if connection == "Puter":
     st.info(
         "Puter.js runs in your browser. The AI request will use your "
         "Puter account and usage allowance."
     )
+elif connection == "Groq":
+    st.info("Groq requests use the API key configured as GROQ_API_KEY.")
+elif connection == "Gemini":
+    st.info("Gemini requests use the Google API key configured as GOOGLE_API_KEY.")
 else:
     st.info("Ollama runs locally at the Ollama service on this machine.")
 
@@ -460,10 +526,22 @@ if st.button(
         downtime,
         rollback
     )
-    if connection == "Ollama":
+    if connection in ("Ollama", "Groq", "Gemini"):
+        generate_content = {
+            "Ollama": generate_ollama_content,
+            "Groq": generate_groq_content,
+            "Gemini": generate_gemini_content
+        }[connection]
         try:
-            with st.spinner(f"Analyzing locally with Ollama ({active_model})..."):
-                result = generate_ollama_content(
+            analysis_location = (
+                "locally with Ollama"
+                if connection == "Ollama"
+                else f"with {connection}"
+            )
+            with st.spinner(
+                f"Analyzing {analysis_location} ({active_model})..."
+            ):
+                result = generate_content(
                     prompt,
                     active_model
                 )
@@ -479,8 +557,8 @@ if st.button(
                 active_model,
                 connection_id
             )
-        except OllamaError as error:
-            st.error(f"Ollama assessment failed: {error}")
+        except (OllamaError, GroqError, GeminiError) as error:
+            st.error(f"{connection} assessment failed: {error}")
     else:
         st.session_state["puter_prompt"] = prompt
         st.session_state["puter_knowledge"] = knowledge
@@ -490,7 +568,7 @@ if st.button(
         st.rerun()
 
 if (
-    connection == "PuterJS"
+    connection == "Puter"
     and st.session_state.get("puter_assessment_pending", False)
 ):
     puter_result = render_puter_component(

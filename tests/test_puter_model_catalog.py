@@ -9,17 +9,17 @@ from services.puter_model_catalog import (
 
 
 class PuterModelCatalogTests(unittest.TestCase):
-    def test_catalog_has_fifteen_distinct_providers_and_model_ids(self):
-        self.assertEqual(len(PUTER_MODELS), 15)
+    def test_catalog_has_twelve_distinct_providers_and_model_ids(self):
+        self.assertEqual(len(PUTER_MODELS), 12)
         self.assertEqual(
             len({model["provider"] for model in PUTER_MODELS}),
-            15
+            12
         )
-        self.assertEqual(len(set(PUTER_MODEL_IDS)), 15)
+        self.assertEqual(len(set(PUTER_MODEL_IDS)), 12)
 
     def test_reference_models_are_in_catalog(self):
         self.assertIn("openai/gpt-5.4-nano", PUTER_MODEL_IDS)
-        self.assertIn("google/gemini-3.5-flash-lite", PUTER_MODEL_IDS)
+        self.assertIn("minimax/minimax-m3.1-flash", PUTER_MODEL_IDS)
 
     def test_every_model_has_a_display_label(self):
         self.assertEqual(set(PUTER_MODEL_IDS), set(PUTER_MODEL_LABELS))
@@ -43,7 +43,10 @@ class PuterModelCatalogTests(unittest.TestCase):
             "recursive/flint-v1.1:free",
             "sarvam/sarvam-105b-conversations",
             "unbiased/pareto-26.10-preview",
-            "mindlab/macaron-v1.1-venti"
+            "mindlab/macaron-v1.1-venti",
+            "google/gemini-3.5-flash-lite",
+            "qwen/qwen4-35b-a3b",
+            "radixark/daisyrose-27b"
         }
         self.assertTrue(excluded_models.isdisjoint(PUTER_MODEL_IDS))
 

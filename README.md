@@ -119,7 +119,7 @@ Previously Evaluated:
 
 - Puter.js Evaluation
 - Ollama Evaluation
-- Grok Evaluation
+- Groq Evaluation
 - Local LLM Benchmarking
 - Multi-Provider Assessment Validation
 - Benchmark Comparison Reports

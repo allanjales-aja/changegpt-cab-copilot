@@ -8,16 +8,6 @@ PUTER_MODELS = (
         "id": "openai/gpt-5.4-nano"
     },
     {
-        "provider": "Google",
-        "name": "Gemini 3.5 Flash-Lite",
-        "id": "google/gemini-3.5-flash-lite"
-    },
-    {
-        "provider": "Qwen",
-        "name": "Qwen4-35B-A3B",
-        "id": "qwen/qwen4-35b-a3b"
-    },
-    {
         "provider": "MiniMax",
         "name": "MiniMax M3.1 Flash",
         "id": "minimax/minimax-m3.1-flash"
@@ -56,11 +46,6 @@ PUTER_MODELS = (
         "provider": "NVIDIA",
         "name": "Nemotron 3.5 Super VL",
         "id": "nvidia/nemotron-3.5-super-vl"
-    },
-    {
-        "provider": "RadixArk",
-        "name": "DaisyRose 27B",
-        "id": "radixark/daisyrose-27b"
     },
     {
         "provider": "Prism ML",
