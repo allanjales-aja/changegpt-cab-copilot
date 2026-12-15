@@ -42,7 +42,7 @@ def is_groq_api_key_configured():
     return bool(GROQ_API_KEY and GROQ_API_KEY.strip())
 
 
-def generate_groq_content(prompt, model):
+def generate_groq_content(prompt, model, include_metrics=False):
     if not isinstance(prompt, str) or not prompt.strip():
         raise ValueError("Groq requests require a non-empty text prompt.")
     if not isinstance(model, str) or not model.strip():
@@ -139,5 +139,20 @@ def generate_groq_content(prompt, model):
     generated_text = message.get("content") if isinstance(message, dict) else None
     if not isinstance(generated_text, str) or not generated_text.strip():
         raise GroqError("Groq response did not contain generated text.")
+
+    if include_metrics:
+        usage = result.get("usage")
+        if not isinstance(usage, dict):
+            usage = {}
+        return {
+            "text": generated_text,
+            "input_tokens": usage.get("prompt_tokens"),
+            "output_tokens": usage.get("completion_tokens"),
+            "provider_duration_ms": (
+                usage["total_time"] * 1000
+                if isinstance(usage.get("total_time"), (int, float))
+                else None
+            )
+        }
 
     return generated_text

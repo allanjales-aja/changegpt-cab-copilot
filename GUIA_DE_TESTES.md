@@ -66,3 +66,25 @@ python -m unittest discover -s tests -v
 
 Os testes das integrações Groq, Gemini e Ollama usam respostas simuladas para
 verificar as requisições sem fazer chamadas reais aos respectivos modelos.
+
+## Histórico e comparação de benchmarks
+
+Os benchmarks gravam cada cenário por execução e provedor em
+`evaluation/benchmark_results/benchmark_history.csv`. A seção **Historical
+Analysis** lê esse CSV e apresenta agregados por modelo/provedor, comparação de
+níveis de risco entre provedores, conformidade de governança, latência, tokens
+e custo estimado. O CSV também pode ser baixado pela interface.
+
+O tempo total medido é registrado como latência; a duração interna do provedor
+é incluída quando a API a fornece. Tokens vêm do provedor quando disponíveis;
+caso contrário, são estimados pela razão aproximada de caracteres por token
+(um token a cada quatro caracteres). Registros antigos não contêm os textos,
+medições ou resultados de validação de framework, então esses campos ficam
+vazios; a consistência de níveis de risco ainda pode ser comparada pelos níveis
+registrados.
+
+Os preços por milhão de tokens devem ser atualizados por modelo em
+`evaluation/model_pricing.csv` para estimar custos de provedores em nuvem.
+Ollama usa custo de API igual a zero, sem contabilizar hardware ou eletricidade.
+Sem taxas configuradas, o custo fica identificado como não precificado, em vez
+de apresentar um valor inventado.

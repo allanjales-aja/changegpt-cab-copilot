@@ -126,6 +126,7 @@
             throw new Error("Sign in to Puter before running this request.");
           }
 
+          const startedAt = performance.now();
           const response = await puter.ai.chat(
             String(prompt),
             false,
@@ -134,12 +135,35 @@
               temperature: 0
             }
           );
+          const usage = response?.usage ?? response?.usage_metadata ?? {};
+          const firstCount = (...keys) => {
+            for (const key of keys) {
+              const value = usage[key];
+              if (Number.isInteger(value) && value >= 0) {
+                return value;
+              }
+            }
+            return null;
+          };
 
           status.textContent = "Completed.";
           setFrameHeight(40);
           sendResult({
             text: responseText(response),
-            error: null
+            error: null,
+            input_tokens: firstCount(
+              "prompt_tokens",
+              "input_tokens",
+              "promptTokenCount",
+              "inputTokenCount"
+            ),
+            output_tokens: firstCount(
+              "completion_tokens",
+              "output_tokens",
+              "candidatesTokenCount",
+              "outputTokenCount"
+            ),
+            latency_ms: performance.now() - startedAt
           });
         } catch (error) {
           status.textContent = "Puter.js request failed.";

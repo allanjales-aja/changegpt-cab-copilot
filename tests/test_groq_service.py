@@ -85,6 +85,37 @@ class GroqServiceTests(unittest.TestCase):
             "none"
         )
 
+    @patch("services.groq_service.urlopen")
+    def test_returns_provider_usage_metrics(self, urlopen):
+        response = Mock()
+        response.read.return_value = json.dumps({
+            "choices": [{
+                "finish_reason": "stop",
+                "message": {"content": "Assessment result"}
+            }],
+            "usage": {
+                "prompt_tokens": 15,
+                "completion_tokens": 9,
+                "total_time": 0.125
+            }
+        }).encode("utf-8")
+        context = Mock()
+        context.__enter__ = Mock(return_value=response)
+        context.__exit__ = Mock(return_value=False)
+        urlopen.return_value = context
+
+        with patch("services.groq_service.GROQ_API_KEY", "test-api-key"):
+            result = generate_groq_content(
+                "Evaluate this change.",
+                "qwen/qwen3.8-27b",
+                include_metrics=True
+            )
+
+        self.assertEqual(result["text"], "Assessment result")
+        self.assertEqual(result["input_tokens"], 15)
+        self.assertEqual(result["output_tokens"], 9)
+        self.assertEqual(result["provider_duration_ms"], 125)
+
     def test_rejects_empty_prompt_before_request(self):
         with self.assertRaises(ValueError):
             generate_groq_content("  ", "qwen/qwen3.8-27b")

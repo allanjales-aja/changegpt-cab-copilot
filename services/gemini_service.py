@@ -13,7 +13,7 @@ def is_gemini_api_key_configured():
     return bool(GOOGLE_API_KEY and GOOGLE_API_KEY.strip())
 
 
-def generate_gemini_content(prompt, model):
+def generate_gemini_content(prompt, model, include_metrics=False):
     if not isinstance(prompt, str) or not prompt.strip():
         raise ValueError("Gemini requests require a non-empty text prompt.")
     if not isinstance(model, str) or not model.strip():
@@ -36,5 +36,16 @@ def generate_gemini_content(prompt, model):
     generated_text = response.text
     if not isinstance(generated_text, str) or not generated_text.strip():
         raise GeminiError("Gemini response did not contain generated text.")
+
+    if include_metrics:
+        usage = getattr(response, "usage_metadata", None)
+        input_tokens = getattr(usage, "prompt_token_count", None)
+        output_tokens = getattr(usage, "candidates_token_count", None)
+        return {
+            "text": generated_text,
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "provider_duration_ms": None
+        }
 
     return generated_text

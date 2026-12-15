@@ -86,6 +86,31 @@ class OllamaServiceTests(unittest.TestCase):
             }
         )
 
+    @patch("services.ollama_service.urlopen")
+    def test_returns_local_token_and_duration_metrics(self, urlopen):
+        response = Mock()
+        response.read.return_value = json.dumps({
+            "response": "Assessment result",
+            "prompt_eval_count": 12,
+            "eval_count": 7,
+            "total_duration": 2_500_000
+        }).encode("utf-8")
+        context = Mock()
+        context.__enter__ = Mock(return_value=response)
+        context.__exit__ = Mock(return_value=False)
+        urlopen.return_value = context
+
+        result = generate_ollama_content(
+            "Evaluate this change.",
+            "qwen3:8b",
+            include_metrics=True
+        )
+
+        self.assertEqual(result["text"], "Assessment result")
+        self.assertEqual(result["input_tokens"], 12)
+        self.assertEqual(result["output_tokens"], 7)
+        self.assertEqual(result["provider_duration_ms"], 2.5)
+
     def test_rejects_empty_prompt_before_request(self):
         with self.assertRaises(ValueError):
             generate_ollama_content("  ", "qwen3:8b")

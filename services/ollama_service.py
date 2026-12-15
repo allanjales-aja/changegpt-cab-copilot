@@ -62,7 +62,7 @@ def choose_random_ollama_model(models):
     return random.choice(models)
 
 
-def generate_ollama_content(prompt, model):
+def generate_ollama_content(prompt, model, include_metrics=False):
     if not isinstance(prompt, str) or not prompt.strip():
         raise ValueError("Ollama requests require a non-empty text prompt.")
     if not isinstance(model, str) or not model.strip():
@@ -111,5 +111,17 @@ def generate_ollama_content(prompt, model):
     generated_text = result.get("response")
     if not isinstance(generated_text, str):
         raise OllamaError("Ollama response did not contain generated text.")
+
+    if include_metrics:
+        return {
+            "text": generated_text,
+            "input_tokens": result.get("prompt_eval_count"),
+            "output_tokens": result.get("eval_count"),
+            "provider_duration_ms": (
+                result["total_duration"] / 1_000_000
+                if isinstance(result.get("total_duration"), (int, float))
+                else None
+            )
+        }
 
     return generated_text
