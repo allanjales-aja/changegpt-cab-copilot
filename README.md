@@ -34,7 +34,7 @@ While the current implementation focuses on ITIL 4 Change Enablement and RFC ass
 
 Architecture diagram available at:
 
-`docs/architecture/architecture-v0.0.4.png`
+`docs/architecture/architecture-v0.1.1.png`
 
 ## Technology Stack
 
