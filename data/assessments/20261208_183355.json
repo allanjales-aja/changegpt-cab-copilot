@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-08T18:33:55.621658",
+    "title": "Oracle",
+    "description": "Oracle version",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "puter",
+    "model": "gpt-5.4-nano",
+    "risk_score": 10,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "CAB review is required and the change should be treated as Critical due to production impact, extended downtime window, and absence of rollback. CAB should only approve if the requester provides a concrete contingency/restore procedure with estimated recovery duration, recovery validation steps, and sufficient testing evidence, along with clear stakeholder communication and affected service identification.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n10\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe RFC is for an Oracle version change in the Customer Portal production environment with an expected downtime of 30–90 minutes. There is no rollback available, which significantly increases the likelihood and impact of service disruption and prolonged recovery if issues occur during upgrade/migration. Oracle version changes are typically implementation-heavy and carry elevated environment risk due to potential compatibility, schema/data, configuration, and dependency impacts. Given the combination of high business criticality (Customer Portal), production environment, long downtime window, lack of rollback, and high implementation complexity, the overall risk meets the Critical threshold.\n\nRecommendations:\n- Do not proceed without a validated recovery approach despite “Rollback Available: No”; implement an approved contingency plan (e.g., restore from backups/snapshots, standby environment, or forward-fix runbook) with explicit steps.\n- Require a detailed implementation plan including pre-checks (version compatibility, dependency validation, schema readiness, configuration verification) and a controlled cutover sequence.\n- Provide testing evidence prior to production (performance/regression tests, compatibility validation, and a dry-run in a staging environment that mirrors production).\n- Identify and confirm all affected services/components (Customer Portal application, database connections, middleware, scheduled jobs, integrations, reporting/ETL, and any dependent services).\n- Define expected downtime precisely within the 30–90 minute window and communicate the exact maintenance window to stakeholders.\n- Establish recovery validation steps (post-upgrade health checks, application smoke tests, database integrity checks, and monitoring/alert verification) and assign accountable owners.\n- Ensure CAB review is completed with the contingency/restore plan, test evidence, and communication plan.\n\nCAB Opinion:\nCAB review is required and the change should be treated as Critical due to production impact, extended downtime window, and absence of rollback. CAB should only approve if the requester provides a concrete contingency/restore procedure with estimated recovery duration, recovery validation steps, and sufficient testing evidence, along with clear stakeholder communication and affected service identification."
+}

@@ -1,26 +1,11 @@
-from prompts.risk_analysis import (
-    RISK_ANALYSIS_PROMPT
-)
-from services.gemini_service import (
-    generate_content
-)
-from services.knowledge_service import (
-    load_knowledge
-)
-from prompts.assessment_framework import (
-    ASSESSMENT_FRAMEWORK
-)
 from services.semantic_retrieval_service import (
     semantic_retrieve
-)
-from services.providers.provider_factory import (
-    get_provider
 )
 from services.prompt_service import (
     build_assessment_prompt
 )
 
-def analyze_change(
+def prepare_change_analysis(
     title,
     description,
     system,
@@ -78,13 +63,5 @@ def analyze_change(
         rollback=rollback,
         knowledge=knowledge
     )
-        
-    print(prompt)
 
-    provider = get_provider()
-    
-    response = provider.generate(
-        prompt
-    )
-    
-    return response
+    return prompt, knowledge

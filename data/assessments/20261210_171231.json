@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-10T17:12:31.944117",
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c in production.",
+    "system": " Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "puter",
+    "model": "radixark/daisyrose-27b",
+    "risk_score": 9,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "Not approvable as submitted due to missing mandatory rollback plan and production change requirements. Require remediation and re-submission to CAB; if no tested rollback plan can be justified, the change should be rescheduled or reduced to a non-production validation change first.",
+    "assessment": "\n\nRisk Level:\nCritical\n\nRisk Score:\n9\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe change is a production Oracle database upgrade affecting the Customer Portal, with 30-90 minutes of expected downtime and no rollback available. This violates the requirement that production changes include a tested rollback plan, defined rollback procedure, estimated rollback duration, and recovery validation steps. The missing rollback capability, combined with customer-facing impact and database complexity, creates severe operational risk and potential prolonged service disruption or data recovery issues.\n\nRecommendations:\nReject or hold the RFC until mandatory controls are added and evidenced: detailed implementation steps, testing evidence in non-production, affected services and dependencies, stakeholder communication plan, a tested rollback plan with procedure, estimated rollback duration, recovery validation steps, and a clearly stated fallback if upgrade fails. Resubmit for mandatory CAB review with evidence of pre-upgrade backup/validation and post-upgrade verification.\n\nCAB Opinion:\nNot approvable as submitted due to missing mandatory rollback plan and production change requirements. Require remediation and re-submission to CAB; if no tested rollback plan can be justified, the change should be rescheduled or reduced to a non-production validation change first."
+}

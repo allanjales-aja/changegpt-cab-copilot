@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-10T13:44:34.519079",
+    "title": "Oracle Upgrade",
+    "description": " Upgrade Oracle 19c to Oracle 21c",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "puter",
+    "model": "gpt-5.4-nano",
+    "risk_score": 10,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "CAB should not approve the change in its current form because rollback is not available. The RFC must include a tested rollback plan (or a formally justified rollback alternative) and demonstrate readiness through rehearsal in QA/UAT. Given Production impact and customer-facing downtime, CAB review is mandatory and approval should be contingent on rollback readiness and validated execution/monitoring controls.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n10\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThis RFC upgrades Oracle 19c to Oracle 21c in the Production environment for the Customer Portal with an expected downtime of 30–90 minutes. The change is high-impact due to the potential for service disruption to a customer-facing system during the maintenance window. Additionally, the RFC states “Rollback Available: No,” which means rollback readiness is not available. Per the ChangeGPT framework, missing rollback plans increase operational risk classification, and critical changes require CAB review. With Production environment risk (3) and rollback not available (2), the overall risk is assessed as Critical.\n\nRecommendations:\n1) Provide a tested rollback plan (or an explicit, justified alternative) before approval, including step-by-step rollback procedures, rollback validation criteria, and ownership.  \n2) Conduct CAB review due to Production impact and the absence of rollback capability.  \n3) Perform a rehearsal in a lower environment (QA/UAT) that mirrors Production as closely as possible, validating both upgrade and rollback (or rollback-equivalent) outcomes.  \n4) Define clear success/failure criteria and monitoring/alerting for the Customer Portal during and after the upgrade window.\n\nCAB Opinion:\nCAB should not approve the change in its current form because rollback is not available. The RFC must include a tested rollback plan (or a formally justified rollback alternative) and demonstrate readiness through rehearsal in QA/UAT. Given Production impact and customer-facing downtime, CAB review is mandatory and approval should be contingent on rollback readiness and validated execution/monitoring controls."
+}

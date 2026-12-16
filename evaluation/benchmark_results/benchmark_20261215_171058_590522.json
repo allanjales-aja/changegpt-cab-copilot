@@ -1,0 +1,186 @@
+{
+    "timestamp": "2026-12-15T17:10:58.590625",
+    "run_id": "benchmark_20261215_171058_590522",
+    "results": [
+        {
+            "scenario": "critical_oracle_upgrade",
+            "provider": "ollama",
+            "model": "gemma3:4b",
+            "expected_level": "Critical",
+            "obtained_level": "Critical",
+            "expected_score_range": "9-10",
+            "obtained_score": 9,
+            "level_pass": true,
+            "score_pass": true,
+            "output_format_pass": true,
+            "framework_pass": true,
+            "framework_validation": {
+                "required_sections": {
+                    "passed": true,
+                    "missing_sections": []
+                },
+                "output_format": true,
+                "risk_classification": {
+                    "passed": true,
+                    "expected": "Critical",
+                    "obtained": "Critical"
+                },
+                "policy_alignment": true,
+                "scoring_model": true,
+                "overall_pass": true,
+                "assessment_data": {
+                    "risk_score": 9,
+                    "risk_level": "Critical"
+                }
+            },
+            "benchmark_pass": true,
+            "latency_ms": 220143.464,
+            "duration_ms": 218062.31,
+            "provider_duration_ms": 218062.31,
+            "input_tokens": 426,
+            "output_tokens": 317,
+            "total_tokens": 743,
+            "token_usage_source": "provider_reported",
+            "input_price_usd_per_million": 0.0,
+            "output_price_usd_per_million": 0.0,
+            "estimated_cost_usd": 0.0,
+            "cost_status": "estimated_from_configured_rates",
+            "pricing_source": "Local inference; excludes hardware and electricity"
+        },
+        {
+            "scenario": "high_network_change",
+            "provider": "ollama",
+            "model": "gemma3:4b",
+            "expected_level": "High",
+            "obtained_level": "Medium",
+            "expected_score_range": "7-8",
+            "obtained_score": 6,
+            "level_pass": false,
+            "score_pass": false,
+            "output_format_pass": true,
+            "framework_pass": true,
+            "framework_validation": {
+                "required_sections": {
+                    "passed": true,
+                    "missing_sections": []
+                },
+                "output_format": true,
+                "risk_classification": {
+                    "passed": true,
+                    "expected": "Medium",
+                    "obtained": "Medium"
+                },
+                "policy_alignment": true,
+                "scoring_model": true,
+                "overall_pass": true,
+                "assessment_data": {
+                    "risk_score": 6,
+                    "risk_level": "Medium"
+                }
+            },
+            "benchmark_pass": false,
+            "latency_ms": 148478.911,
+            "duration_ms": 146435.312,
+            "provider_duration_ms": 146435.312,
+            "input_tokens": 417,
+            "output_tokens": 199,
+            "total_tokens": 616,
+            "token_usage_source": "provider_reported",
+            "input_price_usd_per_million": 0.0,
+            "output_price_usd_per_million": 0.0,
+            "estimated_cost_usd": 0.0,
+            "cost_status": "estimated_from_configured_rates",
+            "pricing_source": "Local inference; excludes hardware and electricity"
+        },
+        {
+            "scenario": "low_risk_ui_change",
+            "provider": "ollama",
+            "model": "gemma3:4b",
+            "expected_level": "Low",
+            "obtained_level": "Low",
+            "expected_score_range": "1-3",
+            "obtained_score": 2,
+            "level_pass": true,
+            "score_pass": true,
+            "output_format_pass": true,
+            "framework_pass": true,
+            "framework_validation": {
+                "required_sections": {
+                    "passed": true,
+                    "missing_sections": []
+                },
+                "output_format": true,
+                "risk_classification": {
+                    "passed": true,
+                    "expected": "Low",
+                    "obtained": "Low"
+                },
+                "policy_alignment": true,
+                "scoring_model": true,
+                "overall_pass": true,
+                "assessment_data": {
+                    "risk_score": 2,
+                    "risk_level": "Low"
+                }
+            },
+            "benchmark_pass": true,
+            "latency_ms": 114359.345,
+            "duration_ms": 112229.894,
+            "provider_duration_ms": 112229.894,
+            "input_tokens": 412,
+            "output_tokens": 111,
+            "total_tokens": 523,
+            "token_usage_source": "provider_reported",
+            "input_price_usd_per_million": 0.0,
+            "output_price_usd_per_million": 0.0,
+            "estimated_cost_usd": 0.0,
+            "cost_status": "estimated_from_configured_rates",
+            "pricing_source": "Local inference; excludes hardware and electricity"
+        },
+        {
+            "scenario": "medium_feature_deployment",
+            "provider": "ollama",
+            "model": "gemma3:4b",
+            "expected_level": "Medium",
+            "obtained_level": "Medium",
+            "expected_score_range": "4-6",
+            "obtained_score": 6,
+            "level_pass": true,
+            "score_pass": true,
+            "output_format_pass": true,
+            "framework_pass": true,
+            "framework_validation": {
+                "required_sections": {
+                    "passed": true,
+                    "missing_sections": []
+                },
+                "output_format": true,
+                "risk_classification": {
+                    "passed": true,
+                    "expected": "Medium",
+                    "obtained": "Medium"
+                },
+                "policy_alignment": true,
+                "scoring_model": true,
+                "overall_pass": true,
+                "assessment_data": {
+                    "risk_score": 6,
+                    "risk_level": "Medium"
+                }
+            },
+            "benchmark_pass": true,
+            "latency_ms": 147815.707,
+            "duration_ms": 145745.927,
+            "provider_duration_ms": 145745.927,
+            "input_tokens": 414,
+            "output_tokens": 215,
+            "total_tokens": 629,
+            "token_usage_source": "provider_reported",
+            "input_price_usd_per_million": 0.0,
+            "output_price_usd_per_million": 0.0,
+            "estimated_cost_usd": 0.0,
+            "cost_status": "estimated_from_configured_rates",
+            "pricing_source": "Local inference; excludes hardware and electricity"
+        }
+    ]
+}

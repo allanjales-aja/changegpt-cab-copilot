@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-12T12:26:25.680176",
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "ollama",
+    "model": "gemma3:4b",
+    "risk_score": 10,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "The CAB should reject this change immediately. The critical risk level (10) due to the lack of a rollback plan and the high business impact necessitate a complete halt. The CAB should recommend a revised change request with a fully documented and tested rollback plan before proceeding. The CAB should also mandate a thorough risk assessment and mitigation plan prior to any further consideration.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n10\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThis change involves a major Oracle upgrade from 19c to 21c on a critical system (Customer Portal) in Production. The absence of a rollback plan coupled with the unavailability of a rollback significantly elevates the risk. A failed upgrade could lead to substantial disruption to the customer portal, impacting revenue, customer satisfaction, and potentially requiring costly emergency remediation. The 30-90 minute downtime window further compounds the risk.\n\nRecommendations:\nImmediately implement a comprehensive rollback plan. This must include detailed steps for reverting to the previous Oracle 19c version, including data verification and testing. Conduct thorough testing in a staging environment mirroring the production environment before proceeding with the upgrade. Implement robust monitoring during and after the upgrade to quickly identify and address any issues.\n\nCAB Opinion:\nThe CAB should reject this change immediately. The critical risk level (10) due to the lack of a rollback plan and the high business impact necessitate a complete halt. The CAB should recommend a revised change request with a fully documented and tested rollback plan before proceeding. The CAB should also mandate a thorough risk assessment and mitigation plan prior to any further consideration."
+}

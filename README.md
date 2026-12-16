@@ -6,7 +6,7 @@ AI-powered copilot for ITIL 4 Change Enablement and IT Governance.
 
 ChangeGPT CAB Copilot helps Change Managers, CAB members, and IT Governance teams evaluate Change Requests (RFCs), assess risks, and generate technical recommendations using Generative AI.
 
-The solution leverages Google Gemini to analyze RFCs and produce consistent, governance-oriented assessments aligned with ITIL 4 Change Enablement practices.
+The solution supports Google Gemini, Groq, Ollama, and Puter.js to analyze RFCs and generate structured risk assessments and recommendations. Gemini embeddings power knowledge retrieval, while shared validation checks help align assessments with the project's governance framework and ITIL 4 Change Enablement practices.
 
 ## Product Vision
 
@@ -18,20 +18,17 @@ While the current implementation focuses on ITIL 4 Change Enablement and RFC ass
 
 ## Current Version
 
-### v0.1.0 - Knowledge Layer
+### v0.1.1 - Provider Evaluation Release
 
-✅ ITIL Knowledge Base
-✅ Policy-Aware Assessments
-✅ Standardized Assessment Framework
-✅ Deterministic Assessment Methodology
-✅ Structured Risk Scoring Model
-✅ Assessment Benchmark Integration
-✅ Unified Assessment Output Format
-✅ RAG Implementation
-✅ Unified Assessment Framework
-✅ Model Provider Abstraction Layer
-✅ Multi-Provider Assessment Validation Foundation
-✅ Provider-Agnostic Prompt Framework
+✅ Puter.js Evaluation
+✅ Ollama Evaluation
+✅ Groq Evaluation
+✅ Local LLM Benchmarking
+✅ Multi-Provider Assessment Validation
+✅ Benchmark Comparison Reports
+✅ Provider Performance Analysis
+✅ Cost Analysis
+✅ Governance Consistency Analysis
 
 ## Architecture
 
@@ -44,22 +41,25 @@ Architecture diagram available at:
 ### Backend
 
 - Python
+- Google Gen AI SDK (`google-genai`)
 
 ### User Interface
 
 - Streamlit
+- Altair
 
-### Generative AI
+### AI Providers and Models
 
-Current Models:
-
-- Google Gemini 3.5 Flash Lite
-- Google Gemini Embedding 1
-
-Previously Evaluated:
-
-- Google Gemini 3.6 Flash
-- Google Gemini 3.1 Flash Lite
+- **Google Gemini**
+  - Gemini 3.5 Flash Lite
+  - Gemini 3.1 Flash Lite
+  - Gemini Embedding 1 for knowledge retrieval
+- **Groq**
+  - Qwen 3.8 27B (Preview)
+- **Ollama**
+  - Locally installed models, discovered at runtime
+- **Puter.js**
+  - Model selected dynamically from the configured catalog
 
 ### Configuration
 
@@ -113,19 +113,19 @@ Previously Evaluated:
 - Multi-Provider Assessment Validation Foundation
 - Provider-Agnostic Prompt Framework
 
-## Roadmap
-
 ### v0.1.1 - Provider Evaluation Release
 
 - Puter.js Evaluation
 - Ollama Evaluation
-- Grok Evaluation
+- Groq Evaluation
 - Local LLM Benchmarking
 - Multi-Provider Assessment Validation
 - Benchmark Comparison Reports
 - Provider Performance Analysis
 - Cost Analysis
 - Governance Consistency Analysis
+
+## Roadmap
 
 ### v0.2.0 - Assessment Engine Architecture
 

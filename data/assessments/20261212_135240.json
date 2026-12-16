@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-12T13:52:40.941910",
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c",
+    "system": "Customer Portal ",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "ollama",
+    "model": "phi4-mini:latest",
+    "risk_score": 9,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "The change should be escalated for CAB review. The critical nature of the risk and the high business impact necessitate a thorough review by the Change Advisory Board to ensure that all potential risks are mitigated and that the change aligns with business objectives and risk tolerance.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n9-10\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe proposed change involves a significant upgrade from Oracle 19c to Oracle 21c in a production environment, which carries a high risk due to the lack of a rollback plan. The absence of a tested rollback strategy increases the operational risk classification and could lead to extended downtime or data loss if the upgrade encounters issues. Furthermore, the downtime of 30-90 minutes is substantial for a production environment, which could severely impact business operations and customer experience.\n\nRecommendations:\nThe change should not be approved without a rollback plan. A comprehensive rollback strategy must be developed and tested before proceeding with the upgrade. Additionally, consider performing the upgrade during off-peak hours to minimize the impact on customers.\n\nCAB Opinion:\nThe change should be escalated for CAB review. The critical nature of the risk and the high business impact necessitate a thorough review by the Change Advisory Board to ensure that all potential risks are mitigated and that the change aligns with business objectives and risk tolerance."
+}

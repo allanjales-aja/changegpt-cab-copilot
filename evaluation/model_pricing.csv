@@ -1,0 +1,5 @@
+provider,model,input_price_usd_per_million,output_price_usd_per_million,pricing_source
+ollama,*,0,0,"Local inference; excludes hardware and electricity"
+puter,*,0.50,1.50,"Set rates from the applicable Puter plan"
+groq,*,0.80,4.00,"Set current model rates from Groq pricing"
+gemini,*,0.30,2.50,"Set current model rates from Google pricing"

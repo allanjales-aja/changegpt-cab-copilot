@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-10T16:30:38.814316",
+    "title": "Oracle Upgrade",
+    "description": "Upgrade Oracle 19c to Oracle 21c",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": " 30-90 minutes",
+    "rollback": "No",
+    "provider": "puter",
+    "model": "nvidia/nemotron-3.5-super-vl",
+    "risk_score": 5,
+    "risk_level": "Medium",
+    "business_impact": "High",
+    "cab_opinion": "CAB review is required. Approval should be conditional on a tested rollback plan and successful non-production validation.",
+    "assessment": "Risk Level:\nMedium\n\nRisk Score:\n5\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe environment is Production, assigned an environment risk value of 3. Rollback is not available, assigned a rollback readiness value of 2. The combined risk score is 5, which falls within the Medium range (4-6). The change affects the Customer Portal with 30-90 minutes of downtime and lacks a rollback plan, increasing operational risk and potential business disruption.\n\nRecommendations:\nCreate and test a rollback plan prior to implementation. Validate the upgrade in Development, QA, and UAT environments. Obtain CAB review and approval due to Production impact and missing rollback. Define a communication plan, maintenance window, go/no-go criteria, and contingency resources.\n\nCAB Opinion:\nCAB review is required. Approval should be conditional on a tested rollback plan and successful non-production validation."
+}

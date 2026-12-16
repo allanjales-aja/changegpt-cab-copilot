@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-10T16:51:48.383426",
+    "title": "Oracle Upgrade",
+    "description": " Upgrade Oracle 19c to Oracle 21c",
+    "system": " Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "puter",
+    "model": "amazon/ergo-1.0",
+    "risk_score": 9,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "Do not approve the RFC in its current form. This critical production change requires CAB review and should be reconsidered only after a viable rollback/recovery strategy, successful test evidence, validated backups, and operational readiness have been demonstrated.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n9\n\nBusiness Impact:\nHigh\n\nRisk Justification:\nThe Customer Portal is a production system, and the major Oracle database upgrade introduces significant compatibility, implementation, and service-availability risks. The planned 30–90 minute outage could directly affect customers, while an unsuccessful upgrade could result in extended downtime. No rollback plan—or justification for its absence—is provided, leaving no demonstrated recovery path and increasing operational risk.\n\nRecommendations:\nDefer implementation until a documented, tested rollback and recovery plan is provided, supported by validated restorable backups and defined recovery-time criteria. Complete end-to-end upgrade and application regression testing in a production-like environment, verify Oracle 21c and application compatibility, and establish clear go/no-go and rollback triggers. Use an approved maintenance window with customer communications, heightened monitoring, and appropriately skilled Oracle and application support. Submit all test, backup, recovery, and readiness evidence for CAB review.\n\nCAB Opinion:\nDo not approve the RFC in its current form. This critical production change requires CAB review and should be reconsidered only after a viable rollback/recovery strategy, successful test evidence, validated backups, and operational readiness have been demonstrated."
+}

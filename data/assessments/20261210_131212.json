@@ -1,0 +1,16 @@
+{
+    "timestamp": "2026-12-10T13:12:12.526053",
+    "title": "Oracle Upgrade Version",
+    "description": "Oracle Upgrade Version",
+    "system": "Customer Portal",
+    "environment": "Production",
+    "downtime": "30-90 minutes",
+    "rollback": "No",
+    "provider": "puter",
+    "model": "gpt-5.4-nano",
+    "risk_score": 10,
+    "risk_level": "Critical",
+    "business_impact": "High",
+    "cab_opinion": "- Not approvable in current form. CAB should require rollback/recovery readiness documentation and testing evidence before approval. Given production scope and absence of rollback, CAB should treat this as Critical and either mandate a rollback-capable approach (snapshot/backup restore plan with validation steps) or reject until mitigation is in place.",
+    "assessment": "Risk Level:\nCritical\n\nRisk Score:\n10\n\nBusiness Impact:\nHigh\n\nRisk Justification:\n- Business Criticality: High — The change targets the Customer Portal in Production, which is typically customer-facing and directly impacts business operations.\n- Environment Risk: High — Production environment increases exposure and limits mitigation options.\n- Rollback Readiness: Critical — Rollback Available is “No”, and the knowledge base states missing rollback plans require justification; here, rollback is not available, indicating very low rollback readiness.\n- Implementation Complexity: Medium to High — Oracle version upgrades commonly involve database compatibility, schema/package validation, and potential application interaction changes; combined with the lack of rollback, overall complexity risk is elevated.\n- Additional policy alignment: Production changes require rollback procedures, estimated rollback duration, and recovery validation steps; these are not provided and rollback is explicitly unavailable, increasing risk to the maximum classification.\n\nRecommendations:\n- Do not approve as-is due to “Rollback Available: No”. Require a documented rollback strategy (or an approved alternative recovery approach) including:\n  - Rollback procedure\n  - Estimated rollback duration\n  - Recovery validation steps\n- Require CAB review for critical changes (criticality is driven by production + no rollback).\n- Provide testing evidence prior to implementation, including:\n  - Pre-upgrade compatibility checks\n  - Upgrade rehearsal in a staging environment matching production\n  - Post-upgrade functional verification for Customer Portal dependencies\n- Identify and confirm affected services and dependencies (e.g., application-to-DB connectivity, reporting jobs, integrations) and explicitly state expected downtime (30–90 minutes is provided, but must be bounded with a go/no-go plan).\n- Implement a communication plan to stakeholders covering outage window, expected impact, and contingency actions.\n\nCAB Opinion:\n- Not approvable in current form. CAB should require rollback/recovery readiness documentation and testing evidence before approval. Given production scope and absence of rollback, CAB should treat this as Critical and either mandate a rollback-capable approach (snapshot/backup restore plan with validation steps) or reject until mitigation is in place."
+}

@@ -41,5 +41,9 @@ Recommendations:
 <text>
 
 CAB Opinion:
-<text>
+Provide a concrete CAB decision or recommendation based on the risk analysis.
+State whether the change should be approved, approved with conditions, rejected,
+or escalated for CAB review, and briefly explain why. This section is mandatory.
+Never write "Not Available", "Not Applicable", "as this is an assessment", or
+refuse to provide an opinion.
 """
